@@ -184,9 +184,9 @@ Namespaces by content type (add `using` accordingly):
 
 **Environments.** `options.Environment` selects the target environment (`src/Workfront/Servers/ServerEnvironment.cs`):
 
-| Environment | Value | Hosting |
-| --- | --- | --- |
-| `ServerEnvironment.Production` *(default)* | `production` | Workfront Planning Service Url |
+| Environment | Hosting |
+| --- | --- |
+| `ServerEnvironment.Production` *(default)* | Workfront Planning Service Url |
 
 **1 server group.** Base-URL templates and override points (`options.Server.…`):
 
