@@ -58,6 +58,32 @@ public sealed class RecordTypes
             cancellationToken);
 
     /// <summary>
+    /// Create Record Type
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="RecordTypeDto2"/> of <see cref="CreateRecordTypeError"/> instance.</returns>
+    /// <remarks>
+    /// Create a new record type in a workspace. Subject to limits: max 100 record types per workspace.
+    /// </remarks>
+    public Task<ApiResult<RecordTypeDto2, CreateRecordTypeError>> CreateRecordTypeAsResult(CreateRecordTypeRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v2/workspaces/{workspaceId}/record-types"),
+            [new TemplateParam("workspaceId", request.WorkspaceId)],
+            [new Param("sectionIndex", request.SectionIndex)],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<RecordTypeDto2>(),
+            CreateRecordTypeError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Permanently delete record type
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -72,6 +98,32 @@ public sealed class RecordTypes
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v2/record-types/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            VoidResponse.Instance,
+            DeleteRecordTypeError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Permanently delete record type
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="DeleteRecordTypeError"/> instance.</returns>
+    /// <remarks>
+    /// Delete a record type and all its associated data, fields, and records. This action is irreversible.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, DeleteRecordTypeError>> DeleteRecordTypeAsResult(DeleteRecordTypeRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v2/record-types/{id}"),
             [new TemplateParam("id", request.Id)],
             [],
@@ -115,6 +167,35 @@ public sealed class RecordTypes
             cancellationToken);
 
     /// <summary>
+    /// Detach record type from workspace
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="DetachRecordTypeFromWorkspaceError"/> instance.</returns>
+    /// <remarks>
+    /// Remove a dynamic (global) record type usage from a workspace. The underlying global record type and its data are preserved; only the workspace association is removed.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, DetachRecordTypeFromWorkspaceError>> DetachRecordTypeFromWorkspaceAsResult(DetachRecordTypeFromWorkspaceRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v2/workspaces/{workspaceId}/record-types/{recordTypeId}/detach"),
+            [
+                new TemplateParam("workspaceId", request.WorkspaceId),
+                new TemplateParam("recordTypeId", request.RecordTypeId),
+            ],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            EmptyBody.Instance,
+            VoidResponse.Instance,
+            DetachRecordTypeFromWorkspaceError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get Global Record Types
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -129,6 +210,32 @@ public sealed class RecordTypes
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v2/workspaces/{workspaceId}/global-record-types"),
+            [new TemplateParam("workspaceId", request.WorkspaceId)],
+            [new Param("cursor", request.Cursor), new Param("limit", request.Limit)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<CursorResponseRecordTypeDto>(),
+            GetGlobalRecordTypesError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get Global Record Types
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="CursorResponseRecordTypeDto"/> of <see cref="GetGlobalRecordTypesError"/> instance.</returns>
+    /// <remarks>
+    /// Retrieve a cursor-paginated list of global record types available to attach to a specific workspace.
+    /// </remarks>
+    public Task<ApiResult<CursorResponseRecordTypeDto, GetGlobalRecordTypesError>> GetGlobalRecordTypesAsResult(GetGlobalRecordTypesRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v2/workspaces/{workspaceId}/global-record-types"),
             [new TemplateParam("workspaceId", request.WorkspaceId)],
             [new Param("cursor", request.Cursor), new Param("limit", request.Limit)],
@@ -169,6 +276,32 @@ public sealed class RecordTypes
             cancellationToken);
 
     /// <summary>
+    /// Get Record Type by ID
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="RecordTypeDto"/> of <see cref="RawError"/> instance.</returns>
+    /// <remarks>
+    /// Retrieve a specific record type by its ID along with optional attributes.
+    /// </remarks>
+    public Task<ApiResult<RecordTypeDto, RawError>> GetRecordTypeAsResult(GetRecordTypeRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/record-types/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [new Param("attributes", request.Attributes)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<RecordTypeDto>(),
+            RawErrorResponse.Instance,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get Record Types of specified Workspace
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -183,6 +316,32 @@ public sealed class RecordTypes
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/record-types"),
+            [],
+            [new Param("workspaceId", request.WorkspaceId), new Param("attributes", request.Attributes)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyList<RecordTypeDto>>(),
+            RawErrorResponse.Instance,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get Record Types of specified Workspace
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="RecordTypeDto"/> of <see cref="RawError"/> instance.</returns>
+    /// <remarks>
+    /// Retrieve a list of record types associated with a specified workspace. If a user has view access to workspaces, they gain visibility into all record types.
+    /// </remarks>
+    public Task<ApiResult<IReadOnlyList<RecordTypeDto>, RawError>> GetRecordTypesAsResult(GetRecordTypesRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/record-types"),
             [],
             [new Param("workspaceId", request.WorkspaceId), new Param("attributes", request.Attributes)],
@@ -223,6 +382,32 @@ public sealed class RecordTypes
             cancellationToken);
 
     /// <summary>
+    /// Get Record Types by Workspace
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="CursorResponseRecordTypeDto"/> of <see cref="GetRecordTypesByWorkspaceError"/> instance.</returns>
+    /// <remarks>
+    /// Retrieve a cursor-paginated list of record types for a specific workspace.
+    /// </remarks>
+    public Task<ApiResult<CursorResponseRecordTypeDto, GetRecordTypesByWorkspaceError>> GetRecordTypesByWorkspaceAsResult(GetRecordTypesByWorkspaceRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v2/workspaces/{workspaceId}/record-types"),
+            [new TemplateParam("workspaceId", request.WorkspaceId)],
+            [new Param("cursor", request.Cursor), new Param("limit", request.Limit)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<CursorResponseRecordTypeDto>(),
+            GetRecordTypesByWorkspaceError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get Record Type
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -237,6 +422,32 @@ public sealed class RecordTypes
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v2/record-types/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [new Param("scopeWorkspaceId", request.ScopeWorkspaceId)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<RecordTypeDto2>(),
+            GetV2RecordTypesByIdError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get Record Type
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="RecordTypeDto2"/> of <see cref="GetV2RecordTypesByIdError"/> instance.</returns>
+    /// <remarks>
+    /// Retrieve a record type by its ID.
+    /// </remarks>
+    public Task<ApiResult<RecordTypeDto2, GetV2RecordTypesByIdError>> GetV2RecordTypesByIdAsResult(GetV2RecordTypesByIdRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v2/record-types/{id}"),
             [new TemplateParam("id", request.Id)],
             [new Param("scopeWorkspaceId", request.ScopeWorkspaceId)],
@@ -277,6 +488,32 @@ public sealed class RecordTypes
             cancellationToken);
 
     /// <summary>
+    /// Patch Record Type
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="RecordTypeDto2"/> of <see cref="PatchRecordTypeError"/> instance.</returns>
+    /// <remarks>
+    /// Partially update a record type using PATCH (merge-patch semantics). Only provided fields will be updated; omitted fields remain unchanged.
+    /// </remarks>
+    public Task<ApiResult<RecordTypeDto2, PatchRecordTypeError>> PatchRecordTypeAsResult(PatchRecordTypeRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v2/record-types/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [new Param("scopeWorkspaceId", request.ScopeWorkspaceId)],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            new HttpMethod("PATCH"),
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<RecordTypeDto2>(),
+            PatchRecordTypeError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Update Record Type
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -291,6 +528,32 @@ public sealed class RecordTypes
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v2/record-types/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [new Param("scopeWorkspaceId", request.ScopeWorkspaceId)],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Put,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<RecordTypeDto2>(),
+            UpdateRecordTypeError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Update Record Type
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="RecordTypeDto2"/> of <see cref="UpdateRecordTypeError"/> instance.</returns>
+    /// <remarks>
+    /// Update an existing record type using PUT (full replacement). All fields not provided in the request will be set to null.
+    /// </remarks>
+    public Task<ApiResult<RecordTypeDto2, UpdateRecordTypeError>> UpdateRecordTypeAsResult(UpdateRecordTypeRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v2/record-types/{id}"),
             [new TemplateParam("id", request.Id)],
             [new Param("scopeWorkspaceId", request.ScopeWorkspaceId)],

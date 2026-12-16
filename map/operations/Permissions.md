@@ -11,6 +11,7 @@ Accessor: `client.Permissions` · Source: `src/Workfront/Api/Permissions.cs` · 
 - **Signature**: `CreateAccessRequest(CreateAccessRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ResourceType`, `ResourceId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, CreateAccessRequestError>> CreateAccessRequestAsResult(CreateAccessRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateAccessRequestError>` — **Case A (typed)**
 - **Error accessors**: `TryGetV2ProblemDetail([NotNullWhen(true)] out V2ProblemDetail? value)` [400, 401, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -26,6 +27,7 @@ Accessor: `client.Permissions` · Source: `src/Workfront/Api/Permissions.cs` · 
 - **Signature**: `DeleteAccessRequests(DeleteAccessRequestsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ResourceType`, `ResourceId`, `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteAccessRequestsError>> DeleteAccessRequestsAsResult(DeleteAccessRequestsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteAccessRequestsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetV2ProblemDetail([NotNullWhen(true)] out V2ProblemDetail? value)` [400, 401, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -41,6 +43,7 @@ Accessor: `client.Permissions` · Source: `src/Workfront/Api/Permissions.cs` · 
 - **Signature**: `GetAccessRequests(GetAccessRequestsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ResourceType`, `ResourceId`
 - **Returns**: `IReadOnlyList<AccessRequestDto>`
+- **Result**: `Task<ApiResult<IReadOnlyList<AccessRequestDto>, GetAccessRequestsError>> GetAccessRequestsAsResult(GetAccessRequestsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetAccessRequestsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetV2ProblemDetail([NotNullWhen(true)] out V2ProblemDetail? value)` [400, 401, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -56,6 +59,7 @@ Accessor: `client.Permissions` · Source: `src/Workfront/Api/Permissions.cs` · 
 - **Signature**: `GetInheritance(GetInheritanceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ResourceType`, `ResourceId`
 - **Returns**: `InheritanceDto`
+- **Result**: `Task<ApiResult<InheritanceDto, GetInheritanceError>> GetInheritanceAsResult(GetInheritanceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetInheritanceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetV2ProblemDetail([NotNullWhen(true)] out V2ProblemDetail? value)` [400, 401, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -71,6 +75,7 @@ Accessor: `client.Permissions` · Source: `src/Workfront/Api/Permissions.cs` · 
 - **Signature**: `GetMembers(GetMembersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ResourceType`, `ResourceId`
 - **Returns**: `IReadOnlyList<MemberPermissionDto>`
+- **Result**: `Task<ApiResult<IReadOnlyList<MemberPermissionDto>, GetMembersError>> GetMembersAsResult(GetMembersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetMembersError>` — **Case A (typed)**
 - **Error accessors**: `TryGetV2ProblemDetail([NotNullWhen(true)] out V2ProblemDetail? value)` [400, 401, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -86,6 +91,7 @@ Accessor: `client.Permissions` · Source: `src/Workfront/Api/Permissions.cs` · 
 - **Signature**: `GetMyPermissions(GetMyPermissionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ResourceType`, `ResourceId`
 - **Returns**: `PermissionDto`
+- **Result**: `Task<ApiResult<PermissionDto, GetMyPermissionsError>> GetMyPermissionsAsResult(GetMyPermissionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetMyPermissionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetV2ProblemDetail([NotNullWhen(true)] out V2ProblemDetail? value)` [400, 401, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -101,6 +107,7 @@ Accessor: `client.Permissions` · Source: `src/Workfront/Api/Permissions.cs` · 
 - **Signature**: `UpdateMembers(UpdateMembersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ResourceType`, `ResourceId`, `Body`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, UpdateMembersError>> UpdateMembersAsResult(UpdateMembersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateMembersError>` — **Case A (typed)**
 - **Error accessors**: `TryGetV2ProblemDetail([NotNullWhen(true)] out V2ProblemDetail? value)` [400, 401, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

@@ -1,6 +1,6 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
@@ -53,6 +53,34 @@ catch (ApiException<CreateFieldError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Fields.CreateFieldAsResult(new CreateFieldRequest
+{
+    RecordTypeId = "some example string",
+    Body = new FieldDto(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FieldDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetV2ProblemDetail(out var payload))
+    {
+        // TODO: Handle 'payload' of type V2ProblemDetail
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -71,6 +99,8 @@ catch (ApiException<CreateFieldError> ex)
 **OnSuccess**: <code>[FieldDto](src/Workfront/Models/FieldDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Workfront/Core/Exceptions/ApiException.cs)&lt;[CreateFieldError](src/Workfront/Errors/CreateFieldError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FieldDto, CreateFieldError&gt;&gt; CreateFieldAsResult(CreateFieldRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -118,6 +148,26 @@ catch (ApiException<DeleteFieldError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Fields.DeleteFieldAsResult(new DeleteFieldRequest { Id = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetV2ProblemDetail(out var payload))
+    {
+        // TODO: Handle 'payload' of type V2ProblemDetail
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -136,6 +186,8 @@ catch (ApiException<DeleteFieldError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/Workfront/Core/Exceptions/ApiException.cs)&lt;[DeleteFieldError](src/Workfront/Errors/DeleteFieldError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteFieldError&gt;&gt; DeleteFieldAsResult(DeleteFieldRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -184,6 +236,30 @@ catch (ApiException<GetFieldError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Fields.GetFieldAsResult(new GetFieldRequest { Id = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FieldDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetV2ProblemDetail(out var payload))
+    {
+        // TODO: Handle 'payload' of type V2ProblemDetail
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -202,6 +278,8 @@ catch (ApiException<GetFieldError> ex)
 **OnSuccess**: <code>[FieldDto](src/Workfront/Models/FieldDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Workfront/Core/Exceptions/ApiException.cs)&lt;[GetFieldError](src/Workfront/Errors/GetFieldError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FieldDto, GetFieldError&gt;&gt; GetFieldAsResult(GetFieldRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -253,6 +331,33 @@ catch (ApiException<GetFieldsByRecordTypeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Fields.GetFieldsByRecordTypeAsResult(new GetFieldsByRecordTypeRequest
+{
+    RecordTypeId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CursorResponseFieldDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetV2ProblemDetail(out var payload))
+    {
+        // TODO: Handle 'payload' of type V2ProblemDetail
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -271,6 +376,8 @@ catch (ApiException<GetFieldsByRecordTypeError> ex)
 **OnSuccess**: <code>[CursorResponseFieldDto](src/Workfront/Models/CursorResponseFieldDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Workfront/Core/Exceptions/ApiException.cs)&lt;[GetFieldsByRecordTypeError](src/Workfront/Errors/GetFieldsByRecordTypeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CursorResponseFieldDto, GetFieldsByRecordTypeError&gt;&gt; GetFieldsByRecordTypeAsResult(GetFieldsByRecordTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -323,6 +430,34 @@ catch (ApiException<PatchFieldError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Fields.PatchFieldAsResult(new PatchFieldRequest
+{
+    Id = "some example string",
+    Body = new FieldDto(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FieldDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetV2ProblemDetail(out var payload))
+    {
+        // TODO: Handle 'payload' of type V2ProblemDetail
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -341,6 +476,8 @@ catch (ApiException<PatchFieldError> ex)
 **OnSuccess**: <code>[FieldDto](src/Workfront/Models/FieldDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Workfront/Core/Exceptions/ApiException.cs)&lt;[PatchFieldError](src/Workfront/Errors/PatchFieldError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FieldDto, PatchFieldError&gt;&gt; PatchFieldAsResult(PatchFieldRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -393,6 +530,34 @@ catch (ApiException<UpdateFieldError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Fields.UpdateFieldAsResult(new UpdateFieldRequest
+{
+    Id = "some example string",
+    Body = new FieldDto(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FieldDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetV2ProblemDetail(out var payload))
+    {
+        // TODO: Handle 'payload' of type V2ProblemDetail
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -411,6 +576,8 @@ catch (ApiException<UpdateFieldError> ex)
 **OnSuccess**: <code>[FieldDto](src/Workfront/Models/FieldDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Workfront/Core/Exceptions/ApiException.cs)&lt;[UpdateFieldError](src/Workfront/Errors/UpdateFieldError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FieldDto, UpdateFieldError&gt;&gt; UpdateFieldAsResult(UpdateFieldRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -467,6 +634,34 @@ catch (ApiException<CreateAccessRequestError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Permissions.CreateAccessRequestAsResult(new CreateAccessRequest
+{
+    ResourceType = "some example string",
+    ResourceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetV2ProblemDetail(out var payload))
+    {
+        // TODO: Handle 'payload' of type V2ProblemDetail
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -485,6 +680,8 @@ catch (ApiException<CreateAccessRequestError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Workfront/Core/Exceptions/ApiException.cs)&lt;[CreateAccessRequestError](src/Workfront/Errors/CreateAccessRequestError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, CreateAccessRequestError&gt;&gt; CreateAccessRequestAsResult(CreateAccessRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -537,6 +734,31 @@ catch (ApiException<DeleteAccessRequestsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Permissions.DeleteAccessRequestsAsResult(new DeleteAccessRequestsRequest
+{
+    ResourceType = "some example string",
+    ResourceId = "some example string",
+    Body = new DeleteAccessRequestsDto { RequestIds = ["some example string"] },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetV2ProblemDetail(out var payload))
+    {
+        // TODO: Handle 'payload' of type V2ProblemDetail
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -555,6 +777,8 @@ catch (ApiException<DeleteAccessRequestsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/Workfront/Core/Exceptions/ApiException.cs)&lt;[DeleteAccessRequestsError](src/Workfront/Errors/DeleteAccessRequestsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteAccessRequestsError&gt;&gt; DeleteAccessRequestsAsResult(DeleteAccessRequestsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -607,6 +831,34 @@ catch (ApiException<GetAccessRequestsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Permissions.GetAccessRequestsAsResult(new GetAccessRequestsRequest
+{
+    ResourceType = "some example string",
+    ResourceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyList<AccessRequestDto>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetV2ProblemDetail(out var payload))
+    {
+        // TODO: Handle 'payload' of type V2ProblemDetail
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -625,6 +877,8 @@ catch (ApiException<GetAccessRequestsError> ex)
 **OnSuccess**: <code>IReadOnlyList&lt;[AccessRequestDto](src/Workfront/Models/AccessRequestDto.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/Workfront/Core/Exceptions/ApiException.cs)&lt;[GetAccessRequestsError](src/Workfront/Errors/GetAccessRequestsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyList&lt;AccessRequestDto&gt;, GetAccessRequestsError&gt;&gt; GetAccessRequestsAsResult(GetAccessRequestsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -677,6 +931,34 @@ catch (ApiException<GetInheritanceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Permissions.GetInheritanceAsResult(new GetInheritanceRequest
+{
+    ResourceType = "some example string",
+    ResourceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type InheritanceDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetV2ProblemDetail(out var payload))
+    {
+        // TODO: Handle 'payload' of type V2ProblemDetail
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -695,6 +977,8 @@ catch (ApiException<GetInheritanceError> ex)
 **OnSuccess**: <code>[InheritanceDto](src/Workfront/Models/InheritanceDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Workfront/Core/Exceptions/ApiException.cs)&lt;[GetInheritanceError](src/Workfront/Errors/GetInheritanceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;InheritanceDto, GetInheritanceError&gt;&gt; GetInheritanceAsResult(GetInheritanceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -747,6 +1031,34 @@ catch (ApiException<GetMembersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Permissions.GetMembersAsResult(new GetMembersRequest
+{
+    ResourceType = "some example string",
+    ResourceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyList<MemberPermissionDto>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetV2ProblemDetail(out var payload))
+    {
+        // TODO: Handle 'payload' of type V2ProblemDetail
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -765,6 +1077,8 @@ catch (ApiException<GetMembersError> ex)
 **OnSuccess**: <code>IReadOnlyList&lt;[MemberPermissionDto](src/Workfront/Models/MemberPermissionDto.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/Workfront/Core/Exceptions/ApiException.cs)&lt;[GetMembersError](src/Workfront/Errors/GetMembersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyList&lt;MemberPermissionDto&gt;, GetMembersError&gt;&gt; GetMembersAsResult(GetMembersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -817,6 +1131,34 @@ catch (ApiException<GetMyPermissionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Permissions.GetMyPermissionsAsResult(new GetMyPermissionsRequest
+{
+    ResourceType = "some example string",
+    ResourceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PermissionDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetV2ProblemDetail(out var payload))
+    {
+        // TODO: Handle 'payload' of type V2ProblemDetail
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -835,6 +1177,8 @@ catch (ApiException<GetMyPermissionsError> ex)
 **OnSuccess**: <code>[PermissionDto](src/Workfront/Models/PermissionDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Workfront/Core/Exceptions/ApiException.cs)&lt;[GetMyPermissionsError](src/Workfront/Errors/GetMyPermissionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PermissionDto, GetMyPermissionsError&gt;&gt; GetMyPermissionsAsResult(GetMyPermissionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -887,6 +1231,31 @@ catch (ApiException<UpdateMembersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Permissions.UpdateMembersAsResult(new UpdateMembersRequest
+{
+    ResourceType = "some example string",
+    ResourceId = "some example string",
+    Body = new UpdateMembersRequestDto(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetV2ProblemDetail(out var payload))
+    {
+        // TODO: Handle 'payload' of type V2ProblemDetail
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -905,6 +1274,8 @@ catch (ApiException<UpdateMembersError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/Workfront/Core/Exceptions/ApiException.cs)&lt;[UpdateMembersError](src/Workfront/Errors/UpdateMembersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateMembersError&gt;&gt; UpdateMembersAsResult(UpdateMembersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -961,6 +1332,34 @@ catch (ApiException<CreateRecordTypeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecordTypes.CreateRecordTypeAsResult(new CreateRecordTypeRequest
+{
+    WorkspaceId = "some example string",
+    Body = new RecordTypeBaseDto { DisplayName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RecordTypeDto2
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetV2ProblemDetail(out var payload))
+    {
+        // TODO: Handle 'payload' of type V2ProblemDetail
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -979,6 +1378,8 @@ catch (ApiException<CreateRecordTypeError> ex)
 **OnSuccess**: <code>[RecordTypeDto2](src/Workfront/Models/RecordTypeDto2.cs)</code>
 
 **OnError**: <code>[ApiException](src/Workfront/Core/Exceptions/ApiException.cs)&lt;[CreateRecordTypeError](src/Workfront/Errors/CreateRecordTypeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RecordTypeDto2, CreateRecordTypeError&gt;&gt; CreateRecordTypeAsResult(CreateRecordTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1026,6 +1427,29 @@ catch (ApiException<DeleteRecordTypeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecordTypes.DeleteRecordTypeAsResult(new DeleteRecordTypeRequest
+{
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetV2ProblemDetail(out var payload))
+    {
+        // TODO: Handle 'payload' of type V2ProblemDetail
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1044,6 +1468,8 @@ catch (ApiException<DeleteRecordTypeError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/Workfront/Core/Exceptions/ApiException.cs)&lt;[DeleteRecordTypeError](src/Workfront/Errors/DeleteRecordTypeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteRecordTypeError&gt;&gt; DeleteRecordTypeAsResult(DeleteRecordTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1095,6 +1521,30 @@ catch (ApiException<DetachRecordTypeFromWorkspaceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecordTypes.DetachRecordTypeFromWorkspaceAsResult(new DetachRecordTypeFromWorkspaceRequest
+{
+    WorkspaceId = "some example string",
+    RecordTypeId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetV2ProblemDetail(out var payload))
+    {
+        // TODO: Handle 'payload' of type V2ProblemDetail
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1113,6 +1563,8 @@ catch (ApiException<DetachRecordTypeFromWorkspaceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/Workfront/Core/Exceptions/ApiException.cs)&lt;[DetachRecordTypeFromWorkspaceError](src/Workfront/Errors/DetachRecordTypeFromWorkspaceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DetachRecordTypeFromWorkspaceError&gt;&gt; DetachRecordTypeFromWorkspaceAsResult(DetachRecordTypeFromWorkspaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1164,6 +1616,33 @@ catch (ApiException<GetGlobalRecordTypesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecordTypes.GetGlobalRecordTypesAsResult(new GetGlobalRecordTypesRequest
+{
+    WorkspaceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CursorResponseRecordTypeDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetV2ProblemDetail(out var payload))
+    {
+        // TODO: Handle 'payload' of type V2ProblemDetail
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1182,6 +1661,8 @@ catch (ApiException<GetGlobalRecordTypesError> ex)
 **OnSuccess**: <code>[CursorResponseRecordTypeDto](src/Workfront/Models/CursorResponseRecordTypeDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Workfront/Core/Exceptions/ApiException.cs)&lt;[GetGlobalRecordTypesError](src/Workfront/Errors/GetGlobalRecordTypesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CursorResponseRecordTypeDto, GetGlobalRecordTypesError&gt;&gt; GetGlobalRecordTypesAsResult(GetGlobalRecordTypesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1231,6 +1712,31 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecordTypes.GetRecordTypeAsResult(new GetRecordTypeRequest
+{
+    Id = "some example string",
+    Attributes = ["ALL"],
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RecordTypeDto
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1249,6 +1755,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[RecordTypeDto](src/Workfront/Models/RecordTypeDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Workfront/Core/Exceptions/ApiException.cs)&lt;[RawError](src/Workfront/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RecordTypeDto, RawError&gt;&gt; GetRecordTypeAsResult(GetRecordTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1298,6 +1806,31 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecordTypes.GetRecordTypesAsResult(new GetRecordTypesRequest
+{
+    WorkspaceId = "some example string",
+    Attributes = ["ALL"],
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyList<RecordTypeDto>
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1316,6 +1849,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>IReadOnlyList&lt;[RecordTypeDto](src/Workfront/Models/RecordTypeDto.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/Workfront/Core/Exceptions/ApiException.cs)&lt;[RawError](src/Workfront/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyList&lt;RecordTypeDto&gt;, RawError&gt;&gt; GetRecordTypesAsResult(GetRecordTypesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1367,6 +1902,33 @@ catch (ApiException<GetRecordTypesByWorkspaceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecordTypes.GetRecordTypesByWorkspaceAsResult(new GetRecordTypesByWorkspaceRequest
+{
+    WorkspaceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CursorResponseRecordTypeDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetV2ProblemDetail(out var payload))
+    {
+        // TODO: Handle 'payload' of type V2ProblemDetail
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1385,6 +1947,8 @@ catch (ApiException<GetRecordTypesByWorkspaceError> ex)
 **OnSuccess**: <code>[CursorResponseRecordTypeDto](src/Workfront/Models/CursorResponseRecordTypeDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Workfront/Core/Exceptions/ApiException.cs)&lt;[GetRecordTypesByWorkspaceError](src/Workfront/Errors/GetRecordTypesByWorkspaceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CursorResponseRecordTypeDto, GetRecordTypesByWorkspaceError&gt;&gt; GetRecordTypesByWorkspaceAsResult(GetRecordTypesByWorkspaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1436,6 +2000,33 @@ catch (ApiException<GetV2RecordTypesByIdError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecordTypes.GetV2RecordTypesByIdAsResult(new GetV2RecordTypesByIdRequest
+{
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RecordTypeDto2
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetV2ProblemDetail(out var payload))
+    {
+        // TODO: Handle 'payload' of type V2ProblemDetail
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1454,6 +2045,8 @@ catch (ApiException<GetV2RecordTypesByIdError> ex)
 **OnSuccess**: <code>[RecordTypeDto2](src/Workfront/Models/RecordTypeDto2.cs)</code>
 
 **OnError**: <code>[ApiException](src/Workfront/Core/Exceptions/ApiException.cs)&lt;[GetV2RecordTypesByIdError](src/Workfront/Errors/GetV2RecordTypesByIdError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RecordTypeDto2, GetV2RecordTypesByIdError&gt;&gt; GetV2RecordTypesByIdAsResult(GetV2RecordTypesByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1506,6 +2099,34 @@ catch (ApiException<PatchRecordTypeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecordTypes.PatchRecordTypeAsResult(new PatchRecordTypeRequest
+{
+    Id = "some example string",
+    Body = new RecordTypeDto2 { DisplayName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RecordTypeDto2
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetV2ProblemDetail(out var payload))
+    {
+        // TODO: Handle 'payload' of type V2ProblemDetail
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1524,6 +2145,8 @@ catch (ApiException<PatchRecordTypeError> ex)
 **OnSuccess**: <code>[RecordTypeDto2](src/Workfront/Models/RecordTypeDto2.cs)</code>
 
 **OnError**: <code>[ApiException](src/Workfront/Core/Exceptions/ApiException.cs)&lt;[PatchRecordTypeError](src/Workfront/Errors/PatchRecordTypeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RecordTypeDto2, PatchRecordTypeError&gt;&gt; PatchRecordTypeAsResult(PatchRecordTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1576,6 +2199,34 @@ catch (ApiException<UpdateRecordTypeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecordTypes.UpdateRecordTypeAsResult(new UpdateRecordTypeRequest
+{
+    Id = "some example string",
+    Body = new RecordTypeDto2 { DisplayName = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RecordTypeDto2
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetV2ProblemDetail(out var payload))
+    {
+        // TODO: Handle 'payload' of type V2ProblemDetail
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1594,6 +2245,8 @@ catch (ApiException<UpdateRecordTypeError> ex)
 **OnSuccess**: <code>[RecordTypeDto2](src/Workfront/Models/RecordTypeDto2.cs)</code>
 
 **OnError**: <code>[ApiException](src/Workfront/Core/Exceptions/ApiException.cs)&lt;[UpdateRecordTypeError](src/Workfront/Errors/UpdateRecordTypeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RecordTypeDto2, UpdateRecordTypeError&gt;&gt; UpdateRecordTypeAsResult(UpdateRecordTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1650,6 +2303,34 @@ catch (ApiException<BulkCreateRecordsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Records.BulkCreateRecordsAsResult(new BulkCreateRecordsRequest
+{
+    RecordTypeId = "some example string",
+    Body = [new RecordBaseDto()],
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RecordBulkResponseDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetV2ProblemDetail(out var payload))
+    {
+        // TODO: Handle 'payload' of type V2ProblemDetail
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1668,6 +2349,8 @@ catch (ApiException<BulkCreateRecordsError> ex)
 **OnSuccess**: <code>[RecordBulkResponseDto](src/Workfront/Models/RecordBulkResponseDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Workfront/Core/Exceptions/ApiException.cs)&lt;[BulkCreateRecordsError](src/Workfront/Errors/BulkCreateRecordsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RecordBulkResponseDto, BulkCreateRecordsError&gt;&gt; BulkCreateRecordsAsResult(BulkCreateRecordsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1720,6 +2403,34 @@ catch (ApiException<BulkDeleteRecordsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Records.BulkDeleteRecordsAsResult(new BulkDeleteRecordsRequest
+{
+    RecordTypeId = "some example string",
+    Body = new BulkDeleteRequestDto { Ids = ["some example string"] },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RecordBulkResponseDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetV2ProblemDetail(out var payload))
+    {
+        // TODO: Handle 'payload' of type V2ProblemDetail
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1738,6 +2449,8 @@ catch (ApiException<BulkDeleteRecordsError> ex)
 **OnSuccess**: <code>[RecordBulkResponseDto](src/Workfront/Models/RecordBulkResponseDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Workfront/Core/Exceptions/ApiException.cs)&lt;[BulkDeleteRecordsError](src/Workfront/Errors/BulkDeleteRecordsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RecordBulkResponseDto, BulkDeleteRecordsError&gt;&gt; BulkDeleteRecordsAsResult(BulkDeleteRecordsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1790,6 +2503,34 @@ catch (ApiException<BulkPatchRecordsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Records.BulkPatchRecordsAsResult(new BulkPatchRecordsRequest
+{
+    RecordTypeId = "some example string",
+    Body = [new RecordBaseDto()],
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RecordBulkResponseDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetV2ProblemDetail(out var payload))
+    {
+        // TODO: Handle 'payload' of type V2ProblemDetail
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1808,6 +2549,8 @@ catch (ApiException<BulkPatchRecordsError> ex)
 **OnSuccess**: <code>[RecordBulkResponseDto](src/Workfront/Models/RecordBulkResponseDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Workfront/Core/Exceptions/ApiException.cs)&lt;[BulkPatchRecordsError](src/Workfront/Errors/BulkPatchRecordsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RecordBulkResponseDto, BulkPatchRecordsError&gt;&gt; BulkPatchRecordsAsResult(BulkPatchRecordsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1860,6 +2603,34 @@ catch (ApiException<BulkUpdateRecordsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Records.BulkUpdateRecordsAsResult(new BulkUpdateRecordsRequest
+{
+    RecordTypeId = "some example string",
+    Body = [new RecordBaseDto()],
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RecordBulkResponseDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetV2ProblemDetail(out var payload))
+    {
+        // TODO: Handle 'payload' of type V2ProblemDetail
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1878,6 +2649,8 @@ catch (ApiException<BulkUpdateRecordsError> ex)
 **OnSuccess**: <code>[RecordBulkResponseDto](src/Workfront/Models/RecordBulkResponseDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Workfront/Core/Exceptions/ApiException.cs)&lt;[BulkUpdateRecordsError](src/Workfront/Errors/BulkUpdateRecordsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RecordBulkResponseDto, BulkUpdateRecordsError&gt;&gt; BulkUpdateRecordsAsResult(BulkUpdateRecordsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1923,6 +2696,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Records.CreateRecordAsResult(new CreateRecordRequest { Body = new RecordDto() });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RecordDto
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1941,6 +2735,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[RecordDto](src/Workfront/Models/RecordDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Workfront/Core/Exceptions/ApiException.cs)&lt;[RawError](src/Workfront/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RecordDto, RawError&gt;&gt; CreateRecordAsResult(CreateRecordRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1985,6 +2781,23 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Records.DeleteRecordAsResult(new DeleteRecordRequest { Id = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2003,6 +2816,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/Workfront/Core/Exceptions/ApiException.cs)&lt;[RawError](src/Workfront/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RawError&gt;&gt; DeleteRecordAsResult(DeleteRecordRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2050,6 +2865,26 @@ catch (ApiException<DeleteThumbnailError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Records.DeleteThumbnailAsResult(new DeleteThumbnailRequest { Id = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetV2ProblemDetail(out var payload))
+    {
+        // TODO: Handle 'payload' of type V2ProblemDetail
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2068,6 +2903,8 @@ catch (ApiException<DeleteThumbnailError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/Workfront/Core/Exceptions/ApiException.cs)&lt;[DeleteThumbnailError](src/Workfront/Errors/DeleteThumbnailError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteThumbnailError&gt;&gt; DeleteThumbnailAsResult(DeleteThumbnailRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2115,6 +2952,29 @@ catch (ApiException<DeleteV2RecordsByIdError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Records.DeleteV2RecordsByIdAsResult(new DeleteV2RecordsByIdRequest
+{
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetV2ProblemDetail(out var payload))
+    {
+        // TODO: Handle 'payload' of type V2ProblemDetail
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2133,6 +2993,8 @@ catch (ApiException<DeleteV2RecordsByIdError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/Workfront/Core/Exceptions/ApiException.cs)&lt;[DeleteV2RecordsByIdError](src/Workfront/Errors/DeleteV2RecordsByIdError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteV2RecordsByIdError&gt;&gt; DeleteV2RecordsByIdAsResult(DeleteV2RecordsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2181,6 +3043,30 @@ catch (ApiException<GetHistoryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Records.GetHistoryAsResult(new GetHistoryRequest { Id = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CursorResponseHistoryEntryDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetV2ProblemDetail(out var payload))
+    {
+        // TODO: Handle 'payload' of type V2ProblemDetail
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2199,6 +3085,8 @@ catch (ApiException<GetHistoryError> ex)
 **OnSuccess**: <code>[CursorResponseHistoryEntryDto](src/Workfront/Models/CursorResponseHistoryEntryDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Workfront/Core/Exceptions/ApiException.cs)&lt;[GetHistoryError](src/Workfront/Errors/GetHistoryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CursorResponseHistoryEntryDto, GetHistoryError&gt;&gt; GetHistoryAsResult(GetHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2248,6 +3136,31 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Records.GetRecordAsResult(new GetRecordRequest
+{
+    Id = "some example string",
+    Attributes = ["ALL"],
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RecordDto
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2266,6 +3179,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[RecordDto](src/Workfront/Models/RecordDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Workfront/Core/Exceptions/ApiException.cs)&lt;[RawError](src/Workfront/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RecordDto, RawError&gt;&gt; GetRecordAsResult(GetRecordRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2317,6 +3232,33 @@ catch (ApiException<GetRecordsByRecordTypeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Records.GetRecordsByRecordTypeAsResult(new GetRecordsByRecordTypeRequest
+{
+    RecordTypeId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PageRecordDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetV2ProblemDetail(out var payload))
+    {
+        // TODO: Handle 'payload' of type V2ProblemDetail
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2335,6 +3277,8 @@ catch (ApiException<GetRecordsByRecordTypeError> ex)
 **OnSuccess**: <code>[PageRecordDto](src/Workfront/Models/PageRecordDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Workfront/Core/Exceptions/ApiException.cs)&lt;[GetRecordsByRecordTypeError](src/Workfront/Errors/GetRecordsByRecordTypeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PageRecordDto, GetRecordsByRecordTypeError&gt;&gt; GetRecordsByRecordTypeAsResult(GetRecordsByRecordTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2392,6 +3336,39 @@ catch (ApiException<GetV2RecordTypesByRecordTypeIdRecordsSearchError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Records.GetV2RecordTypesByRecordTypeIdRecordsSearchAsResult(
+    new GetV2RecordTypesByRecordTypeIdRecordsSearchRequest
+    {
+        RecordTypeId = "some example string",
+        GroupingFieldIds = ["F693ab1c96f11ea3f4175e000,F693ab1c96f11ea3f4175e001"],
+        ScopeWorkspaceIds = ["Ws123,Ws456"],
+        GlobalRecordTypeWorkspaceFieldId = "F693ab1c96f11ea3f4175e717",
+        FieldIds = ["F693ab1c96f11ea3f4175e710,F693ab1c96f11ea3f4175e711"],
+        FieldAliases = ["name,description"],
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RecordSearchPageDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetV2ProblemDetail(out var payload))
+    {
+        // TODO: Handle 'payload' of type V2ProblemDetail
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2410,6 +3387,8 @@ catch (ApiException<GetV2RecordTypesByRecordTypeIdRecordsSearchError> ex)
 **OnSuccess**: <code>[RecordSearchPageDto](src/Workfront/Models/RecordSearchPageDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Workfront/Core/Exceptions/ApiException.cs)&lt;[GetV2RecordTypesByRecordTypeIdRecordsSearchError](src/Workfront/Errors/GetV2RecordTypesByRecordTypeIdRecordsSearchError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RecordSearchPageDto, GetV2RecordTypesByRecordTypeIdRecordsSearchError&gt;&gt; GetV2RecordTypesByRecordTypeIdRecordsSearchAsResult(GetV2RecordTypesByRecordTypeIdRecordsSearchRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2458,6 +3437,30 @@ catch (ApiException<GetV2RecordsByIdError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Records.GetV2RecordsByIdAsResult(new GetV2RecordsByIdRequest { Id = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RecordDto2
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetV2ProblemDetail(out var payload))
+    {
+        // TODO: Handle 'payload' of type V2ProblemDetail
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2476,6 +3479,8 @@ catch (ApiException<GetV2RecordsByIdError> ex)
 **OnSuccess**: <code>[RecordDto2](src/Workfront/Models/RecordDto2.cs)</code>
 
 **OnError**: <code>[ApiException](src/Workfront/Core/Exceptions/ApiException.cs)&lt;[GetV2RecordsByIdError](src/Workfront/Errors/GetV2RecordsByIdError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RecordDto2, GetV2RecordsByIdError&gt;&gt; GetV2RecordsByIdAsResult(GetV2RecordsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2528,6 +3533,34 @@ catch (ApiException<MoveRecordsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Records.MoveRecordsAsResult(new MoveRecordsRequest
+{
+    RecordTypeId = "some example string",
+    Body = new MoveRecordsRequestDto { RecordIds = ["some example string"] },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RecordBulkResponseDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetV2ProblemDetail(out var payload))
+    {
+        // TODO: Handle 'payload' of type V2ProblemDetail
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2546,6 +3579,8 @@ catch (ApiException<MoveRecordsError> ex)
 **OnSuccess**: <code>[RecordBulkResponseDto](src/Workfront/Models/RecordBulkResponseDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Workfront/Core/Exceptions/ApiException.cs)&lt;[MoveRecordsError](src/Workfront/Errors/MoveRecordsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RecordBulkResponseDto, MoveRecordsError&gt;&gt; MoveRecordsAsResult(MoveRecordsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2598,6 +3633,34 @@ catch (ApiException<PatchRecordError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Records.PatchRecordAsResult(new PatchRecordRequest
+{
+    Id = "some example string",
+    Body = new RecordBaseDto(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RecordDto2
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetV2ProblemDetail(out var payload))
+    {
+        // TODO: Handle 'payload' of type V2ProblemDetail
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2616,6 +3679,8 @@ catch (ApiException<PatchRecordError> ex)
 **OnSuccess**: <code>[RecordDto2](src/Workfront/Models/RecordDto2.cs)</code>
 
 **OnError**: <code>[ApiException](src/Workfront/Core/Exceptions/ApiException.cs)&lt;[PatchRecordError](src/Workfront/Errors/PatchRecordError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RecordDto2, PatchRecordError&gt;&gt; PatchRecordAsResult(PatchRecordRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2669,6 +3734,35 @@ catch (ApiException<PostV2RecordTypesByRecordTypeIdRecordsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Records.PostV2RecordTypesByRecordTypeIdRecordsAsResult(
+    new PostV2RecordTypesByRecordTypeIdRecordsRequest
+    {
+        RecordTypeId = "some example string",
+        Body = new RecordBaseDto(),
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RecordDto2
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetV2ProblemDetail(out var payload))
+    {
+        // TODO: Handle 'payload' of type V2ProblemDetail
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2687,6 +3781,8 @@ catch (ApiException<PostV2RecordTypesByRecordTypeIdRecordsError> ex)
 **OnSuccess**: <code>[RecordDto2](src/Workfront/Models/RecordDto2.cs)</code>
 
 **OnError**: <code>[ApiException](src/Workfront/Core/Exceptions/ApiException.cs)&lt;[PostV2RecordTypesByRecordTypeIdRecordsError](src/Workfront/Errors/PostV2RecordTypesByRecordTypeIdRecordsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RecordDto2, PostV2RecordTypesByRecordTypeIdRecordsError&gt;&gt; PostV2RecordTypesByRecordTypeIdRecordsAsResult(PostV2RecordTypesByRecordTypeIdRecordsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2742,6 +3838,37 @@ catch (ApiException<PostV2RecordTypesByRecordTypeIdRecordsSearchError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Records.PostV2RecordTypesByRecordTypeIdRecordsSearchAsResult(
+    new PostV2RecordTypesByRecordTypeIdRecordsSearchRequest
+    {
+        RecordTypeId = "some example string",
+        FieldIds = ["F693ab1c96f11ea3f4175e710,F693ab1c96f11ea3f4175e711"],
+        FieldAliases = ["name,description"],
+        Body = new RecordSearchRequestDto(),
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RecordSearchPageDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetV2ProblemDetail(out var payload))
+    {
+        // TODO: Handle 'payload' of type V2ProblemDetail
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2760,6 +3887,8 @@ catch (ApiException<PostV2RecordTypesByRecordTypeIdRecordsSearchError> ex)
 **OnSuccess**: <code>[RecordSearchPageDto](src/Workfront/Models/RecordSearchPageDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Workfront/Core/Exceptions/ApiException.cs)&lt;[PostV2RecordTypesByRecordTypeIdRecordsSearchError](src/Workfront/Errors/PostV2RecordTypesByRecordTypeIdRecordsSearchError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RecordSearchPageDto, PostV2RecordTypesByRecordTypeIdRecordsSearchError&gt;&gt; PostV2RecordTypesByRecordTypeIdRecordsSearchAsResult(PostV2RecordTypesByRecordTypeIdRecordsSearchRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2812,6 +3941,34 @@ catch (ApiException<PutV2RecordsByIdError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Records.PutV2RecordsByIdAsResult(new PutV2RecordsByIdRequest
+{
+    Id = "some example string",
+    Body = new RecordBaseDto(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RecordDto2
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetV2ProblemDetail(out var payload))
+    {
+        // TODO: Handle 'payload' of type V2ProblemDetail
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2830,6 +3987,8 @@ catch (ApiException<PutV2RecordsByIdError> ex)
 **OnSuccess**: <code>[RecordDto2](src/Workfront/Models/RecordDto2.cs)</code>
 
 **OnError**: <code>[ApiException](src/Workfront/Core/Exceptions/ApiException.cs)&lt;[PutV2RecordsByIdError](src/Workfront/Errors/PutV2RecordsByIdError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RecordDto2, PutV2RecordsByIdError&gt;&gt; PutV2RecordsByIdAsResult(PutV2RecordsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2875,6 +4034,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Records.SearchRecordsGetAsResult(new SearchRecordsGetRequest { Attributes = ["ALL"] });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GroupedRecordsDto
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2893,6 +4073,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[GroupedRecordsDto](src/Workfront/Models/GroupedRecordsDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Workfront/Core/Exceptions/ApiException.cs)&lt;[RawError](src/Workfront/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GroupedRecordsDto, RawError&gt;&gt; SearchRecordsGetAsResult(SearchRecordsGetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2942,6 +4124,31 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Records.SearchRecordsPostAsResult(new SearchRecordsPostRequest
+{
+    Attributes = ["ALL"],
+    Body = new RecordSearchDto(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GroupedRecordsDto
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2960,6 +4167,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[GroupedRecordsDto](src/Workfront/Models/GroupedRecordsDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Workfront/Core/Exceptions/ApiException.cs)&lt;[RawError](src/Workfront/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GroupedRecordsDto, RawError&gt;&gt; SearchRecordsPostAsResult(SearchRecordsPostRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3009,6 +4218,31 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Records.UpdateRecordAsResult(new UpdateRecordRequest
+{
+    Id = "some example string",
+    Body = new RecordDto(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RecordDto
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3027,6 +4261,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[RecordDto](src/Workfront/Models/RecordDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Workfront/Core/Exceptions/ApiException.cs)&lt;[RawError](src/Workfront/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RecordDto, RawError&gt;&gt; UpdateRecordAsResult(UpdateRecordRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3079,6 +4315,34 @@ catch (ApiException<UploadThumbnailError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Records.UploadThumbnailAsResult(new UploadThumbnailRequest
+{
+    Id = "some example string",
+    File = Array.Empty<byte>(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RecordDto2
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetV2ProblemDetail(out var payload))
+    {
+        // TODO: Handle 'payload' of type V2ProblemDetail
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3097,6 +4361,8 @@ catch (ApiException<UploadThumbnailError> ex)
 **OnSuccess**: <code>[RecordDto2](src/Workfront/Models/RecordDto2.cs)</code>
 
 **OnError**: <code>[ApiException](src/Workfront/Core/Exceptions/ApiException.cs)&lt;[UploadThumbnailError](src/Workfront/Errors/UploadThumbnailError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RecordDto2, UploadThumbnailError&gt;&gt; UploadThumbnailAsResult(UploadThumbnailRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3153,6 +4419,34 @@ catch (ApiException<CreateViewError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Views.CreateViewAsResult(new CreateViewRequest
+{
+    RecordTypeId = "some example string",
+    Body = new ViewDto { Name = "some example string", Type = TypeWorkfrontPlanningApiVersion2ViewsApi.Table },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ViewDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetV2ProblemDetail(out var payload))
+    {
+        // TODO: Handle 'payload' of type V2ProblemDetail
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3171,6 +4465,8 @@ catch (ApiException<CreateViewError> ex)
 **OnSuccess**: <code>[ViewDto](src/Workfront/Models/ViewDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Workfront/Core/Exceptions/ApiException.cs)&lt;[CreateViewError](src/Workfront/Errors/CreateViewError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ViewDto, CreateViewError&gt;&gt; CreateViewAsResult(CreateViewRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3218,6 +4514,26 @@ catch (ApiException<DeleteViewError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Views.DeleteViewAsResult(new DeleteViewRequest { Id = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetV2ProblemDetail(out var payload))
+    {
+        // TODO: Handle 'payload' of type V2ProblemDetail
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3236,6 +4552,8 @@ catch (ApiException<DeleteViewError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/Workfront/Core/Exceptions/ApiException.cs)&lt;[DeleteViewError](src/Workfront/Errors/DeleteViewError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteViewError&gt;&gt; DeleteViewAsResult(DeleteViewRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3284,6 +4602,30 @@ catch (ApiException<GetViewError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Views.GetViewAsResult(new GetViewRequest { Id = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ViewDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetV2ProblemDetail(out var payload))
+    {
+        // TODO: Handle 'payload' of type V2ProblemDetail
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3302,6 +4644,8 @@ catch (ApiException<GetViewError> ex)
 **OnSuccess**: <code>[ViewDto](src/Workfront/Models/ViewDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Workfront/Core/Exceptions/ApiException.cs)&lt;[GetViewError](src/Workfront/Errors/GetViewError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ViewDto, GetViewError&gt;&gt; GetViewAsResult(GetViewRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3353,6 +4697,33 @@ catch (ApiException<GetViewsByRecordTypeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Views.GetViewsByRecordTypeAsResult(new GetViewsByRecordTypeRequest
+{
+    RecordTypeId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CursorResponseViewDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetV2ProblemDetail(out var payload))
+    {
+        // TODO: Handle 'payload' of type V2ProblemDetail
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3371,6 +4742,8 @@ catch (ApiException<GetViewsByRecordTypeError> ex)
 **OnSuccess**: <code>[CursorResponseViewDto](src/Workfront/Models/CursorResponseViewDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Workfront/Core/Exceptions/ApiException.cs)&lt;[GetViewsByRecordTypeError](src/Workfront/Errors/GetViewsByRecordTypeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CursorResponseViewDto, GetViewsByRecordTypeError&gt;&gt; GetViewsByRecordTypeAsResult(GetViewsByRecordTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3423,6 +4796,34 @@ catch (ApiException<PatchViewError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Views.PatchViewAsResult(new PatchViewRequest
+{
+    Id = "some example string",
+    Body = new ViewDto { Name = "some example string", Type = TypeWorkfrontPlanningApiVersion2ViewsApi.Table },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ViewDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetV2ProblemDetail(out var payload))
+    {
+        // TODO: Handle 'payload' of type V2ProblemDetail
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3441,6 +4842,8 @@ catch (ApiException<PatchViewError> ex)
 **OnSuccess**: <code>[ViewDto](src/Workfront/Models/ViewDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Workfront/Core/Exceptions/ApiException.cs)&lt;[PatchViewError](src/Workfront/Errors/PatchViewError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ViewDto, PatchViewError&gt;&gt; PatchViewAsResult(PatchViewRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3493,6 +4896,34 @@ catch (ApiException<UpdateViewError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Views.UpdateViewAsResult(new UpdateViewRequest
+{
+    Id = "some example string",
+    Body = new ViewDto { Name = "some example string", Type = TypeWorkfrontPlanningApiVersion2ViewsApi.Table },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ViewDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetV2ProblemDetail(out var payload))
+    {
+        // TODO: Handle 'payload' of type V2ProblemDetail
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3511,6 +4942,8 @@ catch (ApiException<UpdateViewError> ex)
 **OnSuccess**: <code>[ViewDto](src/Workfront/Models/ViewDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Workfront/Core/Exceptions/ApiException.cs)&lt;[UpdateViewError](src/Workfront/Errors/UpdateViewError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ViewDto, UpdateViewError&gt;&gt; UpdateViewAsResult(UpdateViewRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3566,6 +4999,33 @@ catch (ApiException<CreateWorkspaceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Workspaces.CreateWorkspaceAsResult(new CreateWorkspaceRequest
+{
+    Body = new WorkspaceBaseDto(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type WorkspaceBaseDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetV2ProblemDetail(out var payload))
+    {
+        // TODO: Handle 'payload' of type V2ProblemDetail
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3584,6 +5044,8 @@ catch (ApiException<CreateWorkspaceError> ex)
 **OnSuccess**: <code>[WorkspaceBaseDto](src/Workfront/Models/WorkspaceBaseDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Workfront/Core/Exceptions/ApiException.cs)&lt;[CreateWorkspaceError](src/Workfront/Errors/CreateWorkspaceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;WorkspaceBaseDto, CreateWorkspaceError&gt;&gt; CreateWorkspaceAsResult(CreateWorkspaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3631,6 +5093,26 @@ catch (ApiException<DeleteWorkspaceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Workspaces.DeleteWorkspaceAsResult(new DeleteWorkspaceRequest { Id = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetV2ProblemDetail(out var payload))
+    {
+        // TODO: Handle 'payload' of type V2ProblemDetail
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3649,6 +5131,8 @@ catch (ApiException<DeleteWorkspaceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/Workfront/Core/Exceptions/ApiException.cs)&lt;[DeleteWorkspaceError](src/Workfront/Errors/DeleteWorkspaceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteWorkspaceError&gt;&gt; DeleteWorkspaceAsResult(DeleteWorkspaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3697,6 +5181,30 @@ catch (ApiException<GetV2WorkspacesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Workspaces.GetV2WorkspacesAsResult(new GetV2WorkspacesRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CursorResponseWorkspaceDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetV2ProblemDetail(out var payload))
+    {
+        // TODO: Handle 'payload' of type V2ProblemDetail
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3715,6 +5223,8 @@ catch (ApiException<GetV2WorkspacesError> ex)
 **OnSuccess**: <code>[CursorResponseWorkspaceDto](src/Workfront/Models/CursorResponseWorkspaceDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Workfront/Core/Exceptions/ApiException.cs)&lt;[GetV2WorkspacesError](src/Workfront/Errors/GetV2WorkspacesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CursorResponseWorkspaceDto, GetV2WorkspacesError&gt;&gt; GetV2WorkspacesAsResult(GetV2WorkspacesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3766,6 +5276,33 @@ catch (ApiException<GetV2WorkspacesByIdError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Workspaces.GetV2WorkspacesByIdAsResult(new GetV2WorkspacesByIdRequest
+{
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type WorkspaceBaseDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetV2ProblemDetail(out var payload))
+    {
+        // TODO: Handle 'payload' of type V2ProblemDetail
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3784,6 +5321,8 @@ catch (ApiException<GetV2WorkspacesByIdError> ex)
 **OnSuccess**: <code>[WorkspaceBaseDto](src/Workfront/Models/WorkspaceBaseDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Workfront/Core/Exceptions/ApiException.cs)&lt;[GetV2WorkspacesByIdError](src/Workfront/Errors/GetV2WorkspacesByIdError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;WorkspaceBaseDto, GetV2WorkspacesByIdError&gt;&gt; GetV2WorkspacesByIdAsResult(GetV2WorkspacesByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3833,6 +5372,31 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Workspaces.GetWorkspaceAsResult(new GetWorkspaceRequest
+{
+    Id = "some example string",
+    Attributes = ["ALL"],
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type WorkspaceDto
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3851,6 +5415,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[WorkspaceDto](src/Workfront/Models/WorkspaceDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Workfront/Core/Exceptions/ApiException.cs)&lt;[RawError](src/Workfront/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;WorkspaceDto, RawError&gt;&gt; GetWorkspaceAsResult(GetWorkspaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3896,6 +5462,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Workspaces.GetWorkspacesAsResult(new GetWorkspacesRequest { Attributes = ["ALL"] });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type WorkspaceListDto
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3914,6 +5501,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[WorkspaceListDto](src/Workfront/Models/WorkspaceListDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Workfront/Core/Exceptions/ApiException.cs)&lt;[RawError](src/Workfront/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;WorkspaceListDto, RawError&gt;&gt; GetWorkspacesAsResult(GetWorkspacesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3966,6 +5555,34 @@ catch (ApiException<PatchWorkspaceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Workspaces.PatchWorkspaceAsResult(new PatchWorkspaceRequest
+{
+    Id = "some example string",
+    Body = new WorkspaceBaseDto(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type WorkspaceBaseDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetV2ProblemDetail(out var payload))
+    {
+        // TODO: Handle 'payload' of type V2ProblemDetail
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3984,6 +5601,8 @@ catch (ApiException<PatchWorkspaceError> ex)
 **OnSuccess**: <code>[WorkspaceBaseDto](src/Workfront/Models/WorkspaceBaseDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Workfront/Core/Exceptions/ApiException.cs)&lt;[PatchWorkspaceError](src/Workfront/Errors/PatchWorkspaceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;WorkspaceBaseDto, PatchWorkspaceError&gt;&gt; PatchWorkspaceAsResult(PatchWorkspaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4036,6 +5655,34 @@ catch (ApiException<UpdateWorkspaceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Workspaces.UpdateWorkspaceAsResult(new UpdateWorkspaceRequest
+{
+    Id = "some example string",
+    Body = new WorkspaceBaseDto(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type WorkspaceBaseDto
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetV2ProblemDetail(out var payload))
+    {
+        // TODO: Handle 'payload' of type V2ProblemDetail
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4054,6 +5701,8 @@ catch (ApiException<UpdateWorkspaceError> ex)
 **OnSuccess**: <code>[WorkspaceBaseDto](src/Workfront/Models/WorkspaceBaseDto.cs)</code>
 
 **OnError**: <code>[ApiException](src/Workfront/Core/Exceptions/ApiException.cs)&lt;[UpdateWorkspaceError](src/Workfront/Errors/UpdateWorkspaceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;WorkspaceBaseDto, UpdateWorkspaceError&gt;&gt; UpdateWorkspaceAsResult(UpdateWorkspaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>

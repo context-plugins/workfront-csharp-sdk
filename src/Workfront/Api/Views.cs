@@ -56,6 +56,32 @@ public sealed class Views
             cancellationToken);
 
     /// <summary>
+    /// Create View
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ViewDto"/> of <see cref="CreateViewError"/> instance.</returns>
+    /// <remarks>
+    /// Create a new view for a record type. Subject to limits: max 100 personal views per record type.
+    /// </remarks>
+    public Task<ApiResult<ViewDto, CreateViewError>> CreateViewAsResult(CreateViewRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v2/record-types/{recordTypeId}/views"),
+            [new TemplateParam("recordTypeId", request.RecordTypeId)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<ViewDto>(),
+            CreateViewError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Delete View
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -70,6 +96,32 @@ public sealed class Views
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v2/views/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            VoidResponse.Instance,
+            DeleteViewError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Delete View
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="DeleteViewError"/> instance.</returns>
+    /// <remarks>
+    /// Delete a view by its ID.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, DeleteViewError>> DeleteViewAsResult(DeleteViewRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v2/views/{id}"),
             [new TemplateParam("id", request.Id)],
             [],
@@ -110,6 +162,32 @@ public sealed class Views
             cancellationToken);
 
     /// <summary>
+    /// Get View
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ViewDto"/> of <see cref="GetViewError"/> instance.</returns>
+    /// <remarks>
+    /// Retrieve a view by its ID.
+    /// </remarks>
+    public Task<ApiResult<ViewDto, GetViewError>> GetViewAsResult(GetViewRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v2/views/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ViewDto>(),
+            GetViewError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get Views by Record Type
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -124,6 +202,32 @@ public sealed class Views
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v2/record-types/{recordTypeId}/views"),
+            [new TemplateParam("recordTypeId", request.RecordTypeId)],
+            [new Param("cursor", request.Cursor), new Param("limit", request.Limit)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<CursorResponseViewDto>(),
+            GetViewsByRecordTypeError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get Views by Record Type
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="CursorResponseViewDto"/> of <see cref="GetViewsByRecordTypeError"/> instance.</returns>
+    /// <remarks>
+    /// Retrieve a cursor-paginated list of views for a specific record type.
+    /// </remarks>
+    public Task<ApiResult<CursorResponseViewDto, GetViewsByRecordTypeError>> GetViewsByRecordTypeAsResult(GetViewsByRecordTypeRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v2/record-types/{recordTypeId}/views"),
             [new TemplateParam("recordTypeId", request.RecordTypeId)],
             [new Param("cursor", request.Cursor), new Param("limit", request.Limit)],
@@ -164,6 +268,32 @@ public sealed class Views
             cancellationToken);
 
     /// <summary>
+    /// Patch View
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ViewDto"/> of <see cref="PatchViewError"/> instance.</returns>
+    /// <remarks>
+    /// Partially update a view using PATCH (merge-patch semantics). Only provided fields will be updated; omitted fields remain unchanged.
+    /// </remarks>
+    public Task<ApiResult<ViewDto, PatchViewError>> PatchViewAsResult(PatchViewRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v2/views/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            new HttpMethod("PATCH"),
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<ViewDto>(),
+            PatchViewError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Update View
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -178,6 +308,32 @@ public sealed class Views
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v2/views/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Put,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<ViewDto>(),
+            UpdateViewError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Update View
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ViewDto"/> of <see cref="UpdateViewError"/> instance.</returns>
+    /// <remarks>
+    /// Update an existing view using PUT (full replacement). All fields not provided in the request will be set to null.
+    /// </remarks>
+    public Task<ApiResult<ViewDto, UpdateViewError>> UpdateViewAsResult(UpdateViewRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v2/views/{id}"),
             [new TemplateParam("id", request.Id)],
             [],

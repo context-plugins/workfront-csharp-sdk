@@ -57,6 +57,32 @@ public sealed class Workspaces
             cancellationToken);
 
     /// <summary>
+    /// Create Workspace
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="WorkspaceBaseDto"/> of <see cref="CreateWorkspaceError"/> instance.</returns>
+    /// <remarks>
+    /// Create a new workspace.
+    /// </remarks>
+    public Task<ApiResult<WorkspaceBaseDto, CreateWorkspaceError>> CreateWorkspaceAsResult(CreateWorkspaceRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v2/workspaces"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<WorkspaceBaseDto>(),
+            CreateWorkspaceError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Delete Workspace
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -84,6 +110,32 @@ public sealed class Workspaces
             cancellationToken);
 
     /// <summary>
+    /// Delete Workspace
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="DeleteWorkspaceError"/> instance.</returns>
+    /// <remarks>
+    /// Delete a workspace by its ID.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, DeleteWorkspaceError>> DeleteWorkspaceAsResult(DeleteWorkspaceRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v2/workspaces/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            VoidResponse.Instance,
+            DeleteWorkspaceError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get All Workspaces
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -98,6 +150,32 @@ public sealed class Workspaces
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v2/workspaces"),
+            [],
+            [new Param("cursor", request.Cursor), new Param("limit", request.Limit)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<CursorResponseWorkspaceDto>(),
+            GetV2WorkspacesError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get All Workspaces
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="CursorResponseWorkspaceDto"/> of <see cref="GetV2WorkspacesError"/> instance.</returns>
+    /// <remarks>
+    /// Retrieve a cursor-paginated list of all workspaces.
+    /// </remarks>
+    public Task<ApiResult<CursorResponseWorkspaceDto, GetV2WorkspacesError>> GetV2WorkspacesAsResult(GetV2WorkspacesRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v2/workspaces"),
             [],
             [new Param("cursor", request.Cursor), new Param("limit", request.Limit)],
@@ -143,6 +221,32 @@ public sealed class Workspaces
     /// <param name="request">The operation's inputs</param>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="WorkspaceBaseDto"/> of <see cref="GetV2WorkspacesByIdError"/> instance.</returns>
+    /// <remarks>
+    /// Retrieve a workspace by its ID.
+    /// </remarks>
+    public Task<ApiResult<WorkspaceBaseDto, GetV2WorkspacesByIdError>> GetV2WorkspacesByIdAsResult(GetV2WorkspacesByIdRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v2/workspaces/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<WorkspaceBaseDto>(),
+            GetV2WorkspacesByIdError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get Workspace
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="WorkspaceDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
     /// <remarks>
@@ -152,6 +256,32 @@ public sealed class Workspaces
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/workspaces/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [new Param("attributes", request.Attributes)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<WorkspaceDto>(),
+            RawErrorResponse.Instance,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get Workspace
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="WorkspaceDto"/> of <see cref="RawError"/> instance.</returns>
+    /// <remarks>
+    /// Retrieve a workspace by its ID along with optional attributes.
+    /// </remarks>
+    public Task<ApiResult<WorkspaceDto, RawError>> GetWorkspaceAsResult(GetWorkspaceRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/workspaces/{id}"),
             [new TemplateParam("id", request.Id)],
             [new Param("attributes", request.Attributes)],
@@ -192,6 +322,32 @@ public sealed class Workspaces
             cancellationToken);
 
     /// <summary>
+    /// Get All Workspaces
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="WorkspaceListDto"/> of <see cref="RawError"/> instance.</returns>
+    /// <remarks>
+    /// Retrieve a list of all workspaces along with optional attributes.
+    /// </remarks>
+    public Task<ApiResult<WorkspaceListDto, RawError>> GetWorkspacesAsResult(GetWorkspacesRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/workspaces"),
+            [],
+            [new Param("attributes", request.Attributes)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<WorkspaceListDto>(),
+            RawErrorResponse.Instance,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Patch Workspace
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -219,6 +375,32 @@ public sealed class Workspaces
             cancellationToken);
 
     /// <summary>
+    /// Patch Workspace
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="WorkspaceBaseDto"/> of <see cref="PatchWorkspaceError"/> instance.</returns>
+    /// <remarks>
+    /// Partially update a workspace using PATCH (merge-patch semantics). Only provided fields will be updated; omitted fields remain unchanged.
+    /// </remarks>
+    public Task<ApiResult<WorkspaceBaseDto, PatchWorkspaceError>> PatchWorkspaceAsResult(PatchWorkspaceRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v2/workspaces/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            new HttpMethod("PATCH"),
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<WorkspaceBaseDto>(),
+            PatchWorkspaceError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Update Workspace
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -233,6 +415,32 @@ public sealed class Workspaces
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v2/workspaces/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Put,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<WorkspaceBaseDto>(),
+            UpdateWorkspaceError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Update Workspace
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="WorkspaceBaseDto"/> of <see cref="UpdateWorkspaceError"/> instance.</returns>
+    /// <remarks>
+    /// Update an existing workspace using PUT (full replacement). All fields not provided in the request will be set to null.
+    /// </remarks>
+    public Task<ApiResult<WorkspaceBaseDto, UpdateWorkspaceError>> UpdateWorkspaceAsResult(UpdateWorkspaceRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v2/workspaces/{id}"),
             [new TemplateParam("id", request.Id)],
             [],

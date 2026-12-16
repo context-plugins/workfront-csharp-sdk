@@ -11,6 +11,7 @@ Accessor: `client.Workspaces` · Source: `src/Workfront/Api/Workspaces.cs` · 8 
 - **Signature**: `CreateWorkspace(CreateWorkspaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `WorkspaceBaseDto`
+- **Result**: `Task<ApiResult<WorkspaceBaseDto, CreateWorkspaceError>> CreateWorkspaceAsResult(CreateWorkspaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateWorkspaceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetV2ProblemDetail([NotNullWhen(true)] out V2ProblemDetail? value)` [400, 401, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -26,6 +27,7 @@ Accessor: `client.Workspaces` · Source: `src/Workfront/Api/Workspaces.cs` · 8 
 - **Signature**: `DeleteWorkspace(DeleteWorkspaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteWorkspaceError>> DeleteWorkspaceAsResult(DeleteWorkspaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteWorkspaceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetV2ProblemDetail([NotNullWhen(true)] out V2ProblemDetail? value)` [401, 403, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -40,6 +42,7 @@ Accessor: `client.Workspaces` · Source: `src/Workfront/Api/Workspaces.cs` · 8 
 - **Signature**: `GetV2Workspaces(GetV2WorkspacesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `cursor` ← `Cursor`, `limit` ← `Limit`
 - **Returns**: `CursorResponseWorkspaceDto`
+- **Result**: `Task<ApiResult<CursorResponseWorkspaceDto, GetV2WorkspacesError>> GetV2WorkspacesAsResult(GetV2WorkspacesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV2WorkspacesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetV2ProblemDetail([NotNullWhen(true)] out V2ProblemDetail? value)` [401, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -55,6 +58,7 @@ Accessor: `client.Workspaces` · Source: `src/Workfront/Api/Workspaces.cs` · 8 
 - **Signature**: `GetV2WorkspacesById(GetV2WorkspacesByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `WorkspaceBaseDto`
+- **Result**: `Task<ApiResult<WorkspaceBaseDto, GetV2WorkspacesByIdError>> GetV2WorkspacesByIdAsResult(GetV2WorkspacesByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV2WorkspacesByIdError>` — **Case A (typed)**
 - **Error accessors**: `TryGetV2ProblemDetail([NotNullWhen(true)] out V2ProblemDetail? value)` [401, 403, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -71,6 +75,7 @@ Accessor: `client.Workspaces` · Source: `src/Workfront/Api/Workspaces.cs` · 8 
   - required: `Id`
 - **Query params (wire ← C#)**: `attributes` ← `Attributes`
 - **Returns**: `WorkspaceDto`
+- **Result**: `Task<ApiResult<WorkspaceDto, RawError>> GetWorkspaceAsResult(GetWorkspaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -83,6 +88,7 @@ Accessor: `client.Workspaces` · Source: `src/Workfront/Api/Workspaces.cs` · 8 
 - **Signature**: `GetWorkspaces(GetWorkspacesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `attributes` ← `Attributes`
 - **Returns**: `WorkspaceListDto`
+- **Result**: `Task<ApiResult<WorkspaceListDto, RawError>> GetWorkspacesAsResult(GetWorkspacesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -95,6 +101,7 @@ Accessor: `client.Workspaces` · Source: `src/Workfront/Api/Workspaces.cs` · 8 
 - **Signature**: `PatchWorkspace(PatchWorkspaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `Body`
 - **Returns**: `WorkspaceBaseDto`
+- **Result**: `Task<ApiResult<WorkspaceBaseDto, PatchWorkspaceError>> PatchWorkspaceAsResult(PatchWorkspaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PatchWorkspaceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetV2ProblemDetail([NotNullWhen(true)] out V2ProblemDetail? value)` [400, 401, 403, 404, 409, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -110,6 +117,7 @@ Accessor: `client.Workspaces` · Source: `src/Workfront/Api/Workspaces.cs` · 8 
 - **Signature**: `UpdateWorkspace(UpdateWorkspaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `Body`
 - **Returns**: `WorkspaceBaseDto`
+- **Result**: `Task<ApiResult<WorkspaceBaseDto, UpdateWorkspaceError>> UpdateWorkspaceAsResult(UpdateWorkspaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateWorkspaceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetV2ProblemDetail([NotNullWhen(true)] out V2ProblemDetail? value)` [400, 401, 403, 404, 409, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

@@ -11,6 +11,7 @@ Accessor: `client.Fields` · Source: `src/Workfront/Api/Fields.cs` · 6 operatio
 - **Signature**: `CreateField(CreateFieldRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `RecordTypeId`, `Body`
 - **Returns**: `FieldDto`
+- **Result**: `Task<ApiResult<FieldDto, CreateFieldError>> CreateFieldAsResult(CreateFieldRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateFieldError>` — **Case A (typed)**
 - **Error accessors**: `TryGetV2ProblemDetail([NotNullWhen(true)] out V2ProblemDetail? value)` [400, 401, 403, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -26,6 +27,7 @@ Accessor: `client.Fields` · Source: `src/Workfront/Api/Fields.cs` · 6 operatio
 - **Signature**: `DeleteField(DeleteFieldRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteFieldError>> DeleteFieldAsResult(DeleteFieldRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteFieldError>` — **Case A (typed)**
 - **Error accessors**: `TryGetV2ProblemDetail([NotNullWhen(true)] out V2ProblemDetail? value)` [401, 403, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -40,6 +42,7 @@ Accessor: `client.Fields` · Source: `src/Workfront/Api/Fields.cs` · 6 operatio
 - **Signature**: `GetField(GetFieldRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `FieldDto`
+- **Result**: `Task<ApiResult<FieldDto, GetFieldError>> GetFieldAsResult(GetFieldRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetFieldError>` — **Case A (typed)**
 - **Error accessors**: `TryGetV2ProblemDetail([NotNullWhen(true)] out V2ProblemDetail? value)` [401, 403, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -56,6 +59,7 @@ Accessor: `client.Fields` · Source: `src/Workfront/Api/Fields.cs` · 6 operatio
   - required: `RecordTypeId`
 - **Query params (wire ← C#)**: `cursor` ← `Cursor`, `limit` ← `Limit`
 - **Returns**: `CursorResponseFieldDto`
+- **Result**: `Task<ApiResult<CursorResponseFieldDto, GetFieldsByRecordTypeError>> GetFieldsByRecordTypeAsResult(GetFieldsByRecordTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetFieldsByRecordTypeError>` — **Case A (typed)**
 - **Error accessors**: `TryGetV2ProblemDetail([NotNullWhen(true)] out V2ProblemDetail? value)` [401, 403, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -71,6 +75,7 @@ Accessor: `client.Fields` · Source: `src/Workfront/Api/Fields.cs` · 6 operatio
 - **Signature**: `PatchField(PatchFieldRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `Body`
 - **Returns**: `FieldDto`
+- **Result**: `Task<ApiResult<FieldDto, PatchFieldError>> PatchFieldAsResult(PatchFieldRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PatchFieldError>` — **Case A (typed)**
 - **Error accessors**: `TryGetV2ProblemDetail([NotNullWhen(true)] out V2ProblemDetail? value)` [400, 401, 403, 404, 409, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -86,6 +91,7 @@ Accessor: `client.Fields` · Source: `src/Workfront/Api/Fields.cs` · 6 operatio
 - **Signature**: `UpdateField(UpdateFieldRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `Body`
 - **Returns**: `FieldDto`
+- **Result**: `Task<ApiResult<FieldDto, UpdateFieldError>> UpdateFieldAsResult(UpdateFieldRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateFieldError>` — **Case A (typed)**
 - **Error accessors**: `TryGetV2ProblemDetail([NotNullWhen(true)] out V2ProblemDetail? value)` [400, 401, 403, 404, 409, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

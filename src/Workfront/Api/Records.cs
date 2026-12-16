@@ -57,6 +57,32 @@ public sealed class Records
             cancellationToken);
 
     /// <summary>
+    /// Bulk Create Records
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="RecordBulkResponseDto"/> of <see cref="BulkCreateRecordsError"/> instance.</returns>
+    /// <remarks>
+    /// Create multiple records in a record type in a single request. Limited to 100 records per request.
+    /// </remarks>
+    public Task<ApiResult<RecordBulkResponseDto, BulkCreateRecordsError>> BulkCreateRecordsAsResult(BulkCreateRecordsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v2/record-types/{recordTypeId}/records/bulk"),
+            [new TemplateParam("recordTypeId", request.RecordTypeId)],
+            [new Param("aliased", request.Aliased)],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<RecordBulkResponseDto>(),
+            BulkCreateRecordsError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Bulk Delete Records
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -71,6 +97,32 @@ public sealed class Records
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v2/record-types/{recordTypeId}/records/bulk"),
+            [new TemplateParam("recordTypeId", request.RecordTypeId)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<RecordBulkResponseDto>(),
+            BulkDeleteRecordsError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Bulk Delete Records
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="RecordBulkResponseDto"/> of <see cref="BulkDeleteRecordsError"/> instance.</returns>
+    /// <remarks>
+    /// Delete multiple records by their IDs in a single request. Limited to 100 records per request.
+    /// </remarks>
+    public Task<ApiResult<RecordBulkResponseDto, BulkDeleteRecordsError>> BulkDeleteRecordsAsResult(BulkDeleteRecordsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v2/record-types/{recordTypeId}/records/bulk"),
             [new TemplateParam("recordTypeId", request.RecordTypeId)],
             [],
@@ -111,6 +163,32 @@ public sealed class Records
             cancellationToken);
 
     /// <summary>
+    /// Bulk Patch Records
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="RecordBulkResponseDto"/> of <see cref="BulkPatchRecordsError"/> instance.</returns>
+    /// <remarks>
+    /// Partially update multiple records using PATCH semantics (merge-patch). Only provided fields are updated; omitted fields remain unchanged. Each record must include an id. Limited to 100 records per request.
+    /// </remarks>
+    public Task<ApiResult<RecordBulkResponseDto, BulkPatchRecordsError>> BulkPatchRecordsAsResult(BulkPatchRecordsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v2/record-types/{recordTypeId}/records/bulk"),
+            [new TemplateParam("recordTypeId", request.RecordTypeId)],
+            [new Param("aliased", request.Aliased)],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            new HttpMethod("PATCH"),
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<RecordBulkResponseDto>(),
+            BulkPatchRecordsError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Bulk Update Records
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -125,6 +203,32 @@ public sealed class Records
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v2/record-types/{recordTypeId}/records/bulk"),
+            [new TemplateParam("recordTypeId", request.RecordTypeId)],
+            [new Param("aliased", request.Aliased)],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Put,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<RecordBulkResponseDto>(),
+            BulkUpdateRecordsError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Bulk Update Records
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="RecordBulkResponseDto"/> of <see cref="BulkUpdateRecordsError"/> instance.</returns>
+    /// <remarks>
+    /// Update multiple records using PUT semantics (full replacement). All fields not provided will be set to null. Each record must include an id. Limited to 100 records per request.
+    /// </remarks>
+    public Task<ApiResult<RecordBulkResponseDto, BulkUpdateRecordsError>> BulkUpdateRecordsAsResult(BulkUpdateRecordsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v2/record-types/{recordTypeId}/records/bulk"),
             [new TemplateParam("recordTypeId", request.RecordTypeId)],
             [new Param("aliased", request.Aliased)],
@@ -165,6 +269,32 @@ public sealed class Records
             cancellationToken);
 
     /// <summary>
+    /// Create Record
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="RecordDto"/> of <see cref="RawError"/> instance.</returns>
+    /// <remarks>
+    /// Create a new record with the given details.
+    /// </remarks>
+    public Task<ApiResult<RecordDto, RawError>> CreateRecordAsResult(CreateRecordRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/records"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<RecordDto>(),
+            RawErrorResponse.Instance,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Delete Record by ID
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -179,6 +309,32 @@ public sealed class Records
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/records/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            VoidResponse.Instance,
+            RawErrorResponse.Instance,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Delete Record by ID
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="RawError"/> instance.</returns>
+    /// <remarks>
+    /// Delete a specific record by its ID.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, RawError>> DeleteRecordAsResult(DeleteRecordRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/records/{id}"),
             [new TemplateParam("id", request.Id)],
             [],
@@ -219,6 +375,32 @@ public sealed class Records
             cancellationToken);
 
     /// <summary>
+    /// Delete thumbnail on record
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="DeleteThumbnailError"/> instance.</returns>
+    /// <remarks>
+    /// Remove the record's thumbnail. Idempotent — succeeds with 204 even when no thumbnail is set.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, DeleteThumbnailError>> DeleteThumbnailAsResult(DeleteThumbnailRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v2/records/{id}/thumbnail"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            VoidResponse.Instance,
+            DeleteThumbnailError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Delete Record
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -233,6 +415,32 @@ public sealed class Records
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v2/records/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            VoidResponse.Instance,
+            DeleteV2RecordsByIdError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Delete Record
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="DeleteV2RecordsByIdError"/> instance.</returns>
+    /// <remarks>
+    /// Delete a record by its ID.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, DeleteV2RecordsByIdError>> DeleteV2RecordsByIdAsResult(DeleteV2RecordsByIdRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v2/records/{id}"),
             [new TemplateParam("id", request.Id)],
             [],
@@ -273,6 +481,32 @@ public sealed class Records
             cancellationToken);
 
     /// <summary>
+    /// Get Record Field Change History
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="CursorResponseHistoryEntryDto"/> of <see cref="GetHistoryError"/> instance.</returns>
+    /// <remarks>
+    /// Retrieve a cursor-paginated list of field change events for a specific record.
+    /// </remarks>
+    public Task<ApiResult<CursorResponseHistoryEntryDto, GetHistoryError>> GetHistoryAsResult(GetHistoryRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v2/records/{id}/history"),
+            [new TemplateParam("id", request.Id)],
+            [new Param("cursor", request.Cursor), new Param("limit", request.Limit)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<CursorResponseHistoryEntryDto>(),
+            GetHistoryError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get Record
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -300,6 +534,32 @@ public sealed class Records
             cancellationToken);
 
     /// <summary>
+    /// Get Record
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="RecordDto"/> of <see cref="RawError"/> instance.</returns>
+    /// <remarks>
+    /// Retrieve a specific record by its ID along with optional attributes.
+    /// </remarks>
+    public Task<ApiResult<RecordDto, RawError>> GetRecordAsResult(GetRecordRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/records/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [new Param("aliased", request.Aliased), new Param("attributes", request.Attributes)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<RecordDto>(),
+            RawErrorResponse.Instance,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get Records by Record Type
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -314,6 +574,32 @@ public sealed class Records
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v2/record-types/{recordTypeId}/records"),
+            [new TemplateParam("recordTypeId", request.RecordTypeId)],
+            [new Param("page", request.Page), new Param("size", request.Size), new Param("sort", request.Sort)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<PageRecordDto>(),
+            GetRecordsByRecordTypeError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get Records by Record Type
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="PageRecordDto"/> of <see cref="GetRecordsByRecordTypeError"/> instance.</returns>
+    /// <remarks>
+    /// Retrieve a page-based paginated list of records for a specific record type. Uses standard page/size query parameters (default page=0, size=20, sorted by createdAt).
+    /// </remarks>
+    public Task<ApiResult<PageRecordDto, GetRecordsByRecordTypeError>> GetRecordsByRecordTypeAsResult(GetRecordsByRecordTypeRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v2/record-types/{recordTypeId}/records"),
             [new TemplateParam("recordTypeId", request.RecordTypeId)],
             [new Param("page", request.Page), new Param("size", request.Size), new Param("sort", request.Sort)],
@@ -366,6 +652,44 @@ public sealed class Records
             cancellationToken);
 
     /// <summary>
+    /// Search Records (GET)
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="RecordSearchPageDto"/> of <see cref="GetV2RecordTypesByRecordTypeIdRecordsSearchError"/> instance.</returns>
+    /// <remarks>
+    /// Search records using query parameters. Accepts a JSON filter string using the composite filter pattern, field projection, and alias-based field access. Returns page-based paginated records along with group information.
+    /// </remarks>
+    public Task<ApiResult<RecordSearchPageDto, GetV2RecordTypesByRecordTypeIdRecordsSearchError>> GetV2RecordTypesByRecordTypeIdRecordsSearchAsResult(GetV2RecordTypesByRecordTypeIdRecordsSearchRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v2/record-types/{recordTypeId}/records/search"),
+            [new TemplateParam("recordTypeId", request.RecordTypeId)],
+            [
+                new Param("recordTypeAlias", request.RecordTypeAlias),
+                new Param("aliased", request.Aliased),
+                new Param("filter", request.Filter),
+                new Param("groupingFieldIds", request.GroupingFieldIds),
+                new Param("scopeWorkspaceIds", request.ScopeWorkspaceIds),
+                new Param("globalRecordTypeWorkspaceFieldId", request.GlobalRecordTypeWorkspaceFieldId),
+                new Param("fieldIds", request.FieldIds),
+                new Param("fieldAliases", request.FieldAliases),
+                new Param("page", request.Page),
+                new Param("size", request.Size),
+                new Param("sort", request.Sort),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<RecordSearchPageDto>(),
+            GetV2RecordTypesByRecordTypeIdRecordsSearchError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get Record
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -380,6 +704,32 @@ public sealed class Records
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v2/records/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<RecordDto2>(),
+            GetV2RecordsByIdError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get Record
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="RecordDto2"/> of <see cref="GetV2RecordsByIdError"/> instance.</returns>
+    /// <remarks>
+    /// Retrieve a record by its ID.
+    /// </remarks>
+    public Task<ApiResult<RecordDto2, GetV2RecordsByIdError>> GetV2RecordsByIdAsResult(GetV2RecordsByIdRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v2/records/{id}"),
             [new TemplateParam("id", request.Id)],
             [],
@@ -420,6 +770,32 @@ public sealed class Records
             cancellationToken);
 
     /// <summary>
+    /// Move Records
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="RecordBulkResponseDto"/> of <see cref="MoveRecordsError"/> instance.</returns>
+    /// <remarks>
+    /// Reorder one or more records within a record type by specifying where to place them. Provide exactly one of putAfterRecordId (place after) or putBeforeRecordId (place before). Maximum 100 records per request. Requires EDIT permission on the record type. Move is all-or-nothing: on failure, no records are reordered.
+    /// </remarks>
+    public Task<ApiResult<RecordBulkResponseDto, MoveRecordsError>> MoveRecordsAsResult(MoveRecordsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v2/record-types/{recordTypeId}/records/move"),
+            [new TemplateParam("recordTypeId", request.RecordTypeId)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<RecordBulkResponseDto>(),
+            MoveRecordsError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Patch Record
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -447,6 +823,32 @@ public sealed class Records
             cancellationToken);
 
     /// <summary>
+    /// Patch Record
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="RecordDto2"/> of <see cref="PatchRecordError"/> instance.</returns>
+    /// <remarks>
+    /// Partially update an existing record using PATCH (merge-patch semantics). Only provided fields will be updated; omitted fields remain unchanged. Setting a field value to JSON null (e.g. {"data":{"F123":null}}) explicitly clears that field; omitting the key leaves the field untouched. For list-type fields (connections, multi-select), you can use operational updates: [{"op": "add", "value": [...]}, {"op": "remove", "value": [...]}].
+    /// </remarks>
+    public Task<ApiResult<RecordDto2, PatchRecordError>> PatchRecordAsResult(PatchRecordRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v2/records/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            new HttpMethod("PATCH"),
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<RecordDto2>(),
+            PatchRecordError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Create Record
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -461,6 +863,32 @@ public sealed class Records
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v2/record-types/{recordTypeId}/records"),
+            [new TemplateParam("recordTypeId", request.RecordTypeId)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<RecordDto2>(),
+            PostV2RecordTypesByRecordTypeIdRecordsError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Create Record
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="RecordDto2"/> of <see cref="PostV2RecordTypesByRecordTypeIdRecordsError"/> instance.</returns>
+    /// <remarks>
+    /// Create a new record in a record type. Subject to limits: max 25,000 records per record type.
+    /// </remarks>
+    public Task<ApiResult<RecordDto2, PostV2RecordTypesByRecordTypeIdRecordsError>> PostV2RecordTypesByRecordTypeIdRecordsAsResult(PostV2RecordTypesByRecordTypeIdRecordsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v2/record-types/{recordTypeId}/records"),
             [new TemplateParam("recordTypeId", request.RecordTypeId)],
             [],
@@ -508,6 +936,39 @@ public sealed class Records
             cancellationToken);
 
     /// <summary>
+    /// Search Records (POST)
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="RecordSearchPageDto"/> of <see cref="PostV2RecordTypesByRecordTypeIdRecordsSearchError"/> instance.</returns>
+    /// <remarks>
+    /// Search records using the composite filter pattern with strongly-typed conditions. Supports recursive AND/OR filter nesting, sorting, grouping, field projection, and alias-based field access. Returns page-based paginated records along with group information.
+    /// </remarks>
+    public Task<ApiResult<RecordSearchPageDto, PostV2RecordTypesByRecordTypeIdRecordsSearchError>> PostV2RecordTypesByRecordTypeIdRecordsSearchAsResult(PostV2RecordTypesByRecordTypeIdRecordsSearchRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v2/record-types/{recordTypeId}/records/search"),
+            [new TemplateParam("recordTypeId", request.RecordTypeId)],
+            [
+                new Param("aliased", request.Aliased),
+                new Param("fieldIds", request.FieldIds),
+                new Param("fieldAliases", request.FieldAliases),
+                new Param("page", request.Page),
+                new Param("size", request.Size),
+                new Param("sort", request.Sort),
+            ],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<RecordSearchPageDto>(),
+            PostV2RecordTypesByRecordTypeIdRecordsSearchError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Update Record
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -522,6 +983,32 @@ public sealed class Records
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v2/records/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Put,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<RecordDto2>(),
+            PutV2RecordsByIdError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Update Record
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="RecordDto2"/> of <see cref="PutV2RecordsByIdError"/> instance.</returns>
+    /// <remarks>
+    /// Update an existing record using PUT (full replacement). All fields not provided in the request will be set to null.
+    /// </remarks>
+    public Task<ApiResult<RecordDto2, PutV2RecordsByIdError>> PutV2RecordsByIdAsResult(PutV2RecordsByIdRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v2/records/{id}"),
             [new TemplateParam("id", request.Id)],
             [],
@@ -577,6 +1064,42 @@ public sealed class Records
     /// <param name="request">The operation's inputs</param>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="GroupedRecordsDto"/> of <see cref="RawError"/> instance.</returns>
+    /// <remarks>
+    /// Search for records based on specific field values.
+    /// </remarks>
+    public Task<ApiResult<GroupedRecordsDto, RawError>> SearchRecordsGetAsResult(SearchRecordsGetRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/records/search"),
+            [],
+            [
+                new Param("recordTypeId", request.RecordTypeId),
+                new Param("recordTypeAlias", request.RecordTypeAlias),
+                new Param("aliased", request.Aliased),
+                new Param("filters", request.Filters),
+                new Param("groupingFieldIds", request.GroupingFieldIds),
+                new Param("offset", request.Offset),
+                new Param("limit", request.Limit),
+                new Param("rowOrderViewId", request.RowOrderViewId),
+                new Param("attributes", request.Attributes),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<GroupedRecordsDto>(),
+            RawErrorResponse.Instance,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Search Records by field values
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="GroupedRecordsDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
     /// <remarks>
@@ -586,6 +1109,36 @@ public sealed class Records
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/records/search"),
+            [],
+            [
+                new Param("recordTypeAlias", request.RecordTypeAlias),
+                new Param("aliased", request.Aliased),
+                new Param("attributes", request.Attributes),
+            ],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<GroupedRecordsDto>(),
+            RawErrorResponse.Instance,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Search Records by field values
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="GroupedRecordsDto"/> of <see cref="RawError"/> instance.</returns>
+    /// <remarks>
+    /// Search for records based on specific field values.
+    /// </remarks>
+    public Task<ApiResult<GroupedRecordsDto, RawError>> SearchRecordsPostAsResult(SearchRecordsPostRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/records/search"),
             [],
             [
@@ -630,6 +1183,32 @@ public sealed class Records
             cancellationToken);
 
     /// <summary>
+    /// Update Record
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="RecordDto"/> of <see cref="RawError"/> instance.</returns>
+    /// <remarks>
+    /// Update an existing record with the given ID and details.
+    /// </remarks>
+    public Task<ApiResult<RecordDto, RawError>> UpdateRecordAsResult(UpdateRecordRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/records/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Put,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<RecordDto>(),
+            RawErrorResponse.Instance,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Upload thumbnail on record
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -644,6 +1223,32 @@ public sealed class Records
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v2/records/{id}/thumbnail"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            FormRequest.Create(new MultipartParam("file", request.File)),
+            JsonResponse.Create<RecordDto2>(),
+            UploadThumbnailError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Upload thumbnail on record
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="RecordDto2"/> of <see cref="UploadThumbnailError"/> instance.</returns>
+    /// <remarks>
+    /// Replace the record's thumbnail with the uploaded image. Each successful upload produces a new URL, even for identical content.
+    /// </remarks>
+    public Task<ApiResult<RecordDto2, UploadThumbnailError>> UploadThumbnailAsResult(UploadThumbnailRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v2/records/{id}/thumbnail"),
             [new TemplateParam("id", request.Id)],
             [],

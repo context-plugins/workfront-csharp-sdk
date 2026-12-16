@@ -11,6 +11,7 @@ Accessor: `client.Views` · Source: `src/Workfront/Api/Views.cs` · 6 operations
 - **Signature**: `CreateView(CreateViewRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `RecordTypeId`, `Body`
 - **Returns**: `ViewDto`
+- **Result**: `Task<ApiResult<ViewDto, CreateViewError>> CreateViewAsResult(CreateViewRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateViewError>` — **Case A (typed)**
 - **Error accessors**: `TryGetV2ProblemDetail([NotNullWhen(true)] out V2ProblemDetail? value)` [400, 401, 403, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -26,6 +27,7 @@ Accessor: `client.Views` · Source: `src/Workfront/Api/Views.cs` · 6 operations
 - **Signature**: `DeleteView(DeleteViewRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteViewError>> DeleteViewAsResult(DeleteViewRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteViewError>` — **Case A (typed)**
 - **Error accessors**: `TryGetV2ProblemDetail([NotNullWhen(true)] out V2ProblemDetail? value)` [401, 403, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -40,6 +42,7 @@ Accessor: `client.Views` · Source: `src/Workfront/Api/Views.cs` · 6 operations
 - **Signature**: `GetView(GetViewRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `ViewDto`
+- **Result**: `Task<ApiResult<ViewDto, GetViewError>> GetViewAsResult(GetViewRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetViewError>` — **Case A (typed)**
 - **Error accessors**: `TryGetV2ProblemDetail([NotNullWhen(true)] out V2ProblemDetail? value)` [401, 403, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -56,6 +59,7 @@ Accessor: `client.Views` · Source: `src/Workfront/Api/Views.cs` · 6 operations
   - required: `RecordTypeId`
 - **Query params (wire ← C#)**: `cursor` ← `Cursor`, `limit` ← `Limit`
 - **Returns**: `CursorResponseViewDto`
+- **Result**: `Task<ApiResult<CursorResponseViewDto, GetViewsByRecordTypeError>> GetViewsByRecordTypeAsResult(GetViewsByRecordTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetViewsByRecordTypeError>` — **Case A (typed)**
 - **Error accessors**: `TryGetV2ProblemDetail([NotNullWhen(true)] out V2ProblemDetail? value)` [401, 403, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -71,6 +75,7 @@ Accessor: `client.Views` · Source: `src/Workfront/Api/Views.cs` · 6 operations
 - **Signature**: `PatchView(PatchViewRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `Body`
 - **Returns**: `ViewDto`
+- **Result**: `Task<ApiResult<ViewDto, PatchViewError>> PatchViewAsResult(PatchViewRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PatchViewError>` — **Case A (typed)**
 - **Error accessors**: `TryGetV2ProblemDetail([NotNullWhen(true)] out V2ProblemDetail? value)` [400, 401, 403, 404, 409, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -86,6 +91,7 @@ Accessor: `client.Views` · Source: `src/Workfront/Api/Views.cs` · 6 operations
 - **Signature**: `UpdateView(UpdateViewRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `Body`
 - **Returns**: `ViewDto`
+- **Result**: `Task<ApiResult<ViewDto, UpdateViewError>> UpdateViewAsResult(UpdateViewRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateViewError>` — **Case A (typed)**
 - **Error accessors**: `TryGetV2ProblemDetail([NotNullWhen(true)] out V2ProblemDetail? value)` [400, 401, 403, 404, 409, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

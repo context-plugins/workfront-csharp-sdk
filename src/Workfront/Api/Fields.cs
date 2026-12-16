@@ -56,6 +56,32 @@ public sealed class Fields
             cancellationToken);
 
     /// <summary>
+    /// Create Field
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="FieldDto"/> of <see cref="CreateFieldError"/> instance.</returns>
+    /// <remarks>
+    /// Create a new field in a record type. Subject to limits: max 500 fields per record type, max 20 long-text fields, max 20 formula fields, max 30 reference fields per record type.
+    /// </remarks>
+    public Task<ApiResult<FieldDto, CreateFieldError>> CreateFieldAsResult(CreateFieldRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v2/record-types/{recordTypeId}/fields"),
+            [new TemplateParam("recordTypeId", request.RecordTypeId)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<FieldDto>(),
+            CreateFieldError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Delete Field
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -70,6 +96,32 @@ public sealed class Fields
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v2/fields/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            VoidResponse.Instance,
+            DeleteFieldError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Delete Field
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="DeleteFieldError"/> instance.</returns>
+    /// <remarks>
+    /// Delete a field by its ID.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, DeleteFieldError>> DeleteFieldAsResult(DeleteFieldRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v2/fields/{id}"),
             [new TemplateParam("id", request.Id)],
             [],
@@ -110,6 +162,32 @@ public sealed class Fields
             cancellationToken);
 
     /// <summary>
+    /// Get Field
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="FieldDto"/> of <see cref="GetFieldError"/> instance.</returns>
+    /// <remarks>
+    /// Retrieve a field by its ID.
+    /// </remarks>
+    public Task<ApiResult<FieldDto, GetFieldError>> GetFieldAsResult(GetFieldRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v2/fields/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<FieldDto>(),
+            GetFieldError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get Fields by Record Type
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -124,6 +202,32 @@ public sealed class Fields
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v2/record-types/{recordTypeId}/fields"),
+            [new TemplateParam("recordTypeId", request.RecordTypeId)],
+            [new Param("cursor", request.Cursor), new Param("limit", request.Limit)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<CursorResponseFieldDto>(),
+            GetFieldsByRecordTypeError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get Fields by Record Type
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="CursorResponseFieldDto"/> of <see cref="GetFieldsByRecordTypeError"/> instance.</returns>
+    /// <remarks>
+    /// Retrieve a cursor-paginated list of fields for a specific record type.
+    /// </remarks>
+    public Task<ApiResult<CursorResponseFieldDto, GetFieldsByRecordTypeError>> GetFieldsByRecordTypeAsResult(GetFieldsByRecordTypeRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v2/record-types/{recordTypeId}/fields"),
             [new TemplateParam("recordTypeId", request.RecordTypeId)],
             [new Param("cursor", request.Cursor), new Param("limit", request.Limit)],
@@ -164,6 +268,32 @@ public sealed class Fields
             cancellationToken);
 
     /// <summary>
+    /// Patch Field
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="FieldDto"/> of <see cref="PatchFieldError"/> instance.</returns>
+    /// <remarks>
+    /// Partially update a field using PATCH (merge-patch semantics). Only provided fields will be updated; omitted fields remain unchanged.
+    /// </remarks>
+    public Task<ApiResult<FieldDto, PatchFieldError>> PatchFieldAsResult(PatchFieldRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v2/fields/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            new HttpMethod("PATCH"),
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<FieldDto>(),
+            PatchFieldError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Update Field
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -178,6 +308,32 @@ public sealed class Fields
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v2/fields/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Put,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<FieldDto>(),
+            UpdateFieldError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Update Field
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="FieldDto"/> of <see cref="UpdateFieldError"/> instance.</returns>
+    /// <remarks>
+    /// Update an existing field using PUT (full replacement). All fields not provided in the request will be set to null.
+    /// </remarks>
+    public Task<ApiResult<FieldDto, UpdateFieldError>> UpdateFieldAsResult(UpdateFieldRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v2/fields/{id}"),
             [new TemplateParam("id", request.Id)],
             [],

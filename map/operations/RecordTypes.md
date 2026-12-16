@@ -12,6 +12,7 @@ Accessor: `client.RecordTypes` · Source: `src/Workfront/Api/RecordTypes.cs` · 
   - required: `WorkspaceId`, `Body`
 - **Query params (wire ← C#)**: `sectionIndex` ← `SectionIndex`
 - **Returns**: `RecordTypeDto2`
+- **Result**: `Task<ApiResult<RecordTypeDto2, CreateRecordTypeError>> CreateRecordTypeAsResult(CreateRecordTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateRecordTypeError>` — **Case A (typed)**
 - **Error accessors**: `TryGetV2ProblemDetail([NotNullWhen(true)] out V2ProblemDetail? value)` [400, 401, 403, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -28,6 +29,7 @@ Accessor: `client.RecordTypes` · Source: `src/Workfront/Api/RecordTypes.cs` · 
 - **Signature**: `DeleteRecordType(DeleteRecordTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteRecordTypeError>> DeleteRecordTypeAsResult(DeleteRecordTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteRecordTypeError>` — **Case A (typed)**
 - **Error accessors**: `TryGetV2ProblemDetail([NotNullWhen(true)] out V2ProblemDetail? value)` [401, 403, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -42,6 +44,7 @@ Accessor: `client.RecordTypes` · Source: `src/Workfront/Api/RecordTypes.cs` · 
 - **Signature**: `DetachRecordTypeFromWorkspace(DetachRecordTypeFromWorkspaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `WorkspaceId`, `RecordTypeId`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DetachRecordTypeFromWorkspaceError>> DetachRecordTypeFromWorkspaceAsResult(DetachRecordTypeFromWorkspaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DetachRecordTypeFromWorkspaceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetV2ProblemDetail([NotNullWhen(true)] out V2ProblemDetail? value)` [401, 403, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -57,6 +60,7 @@ Accessor: `client.RecordTypes` · Source: `src/Workfront/Api/RecordTypes.cs` · 
   - required: `WorkspaceId`
 - **Query params (wire ← C#)**: `cursor` ← `Cursor`, `limit` ← `Limit`
 - **Returns**: `CursorResponseRecordTypeDto`
+- **Result**: `Task<ApiResult<CursorResponseRecordTypeDto, GetGlobalRecordTypesError>> GetGlobalRecordTypesAsResult(GetGlobalRecordTypesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetGlobalRecordTypesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetV2ProblemDetail([NotNullWhen(true)] out V2ProblemDetail? value)` [401, 403, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -73,6 +77,7 @@ Accessor: `client.RecordTypes` · Source: `src/Workfront/Api/RecordTypes.cs` · 
   - required: `Id`
 - **Query params (wire ← C#)**: `attributes` ← `Attributes`
 - **Returns**: `RecordTypeDto`
+- **Result**: `Task<ApiResult<RecordTypeDto, RawError>> GetRecordTypeAsResult(GetRecordTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -86,6 +91,7 @@ Accessor: `client.RecordTypes` · Source: `src/Workfront/Api/RecordTypes.cs` · 
   - required: `WorkspaceId`
 - **Query params (wire ← C#)**: `workspaceId` ← `WorkspaceId`, `attributes` ← `Attributes`
 - **Returns**: `IReadOnlyList<RecordTypeDto>`
+- **Result**: `Task<ApiResult<IReadOnlyList<RecordTypeDto>, RawError>> GetRecordTypesAsResult(GetRecordTypesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -99,6 +105,7 @@ Accessor: `client.RecordTypes` · Source: `src/Workfront/Api/RecordTypes.cs` · 
   - required: `WorkspaceId`
 - **Query params (wire ← C#)**: `cursor` ← `Cursor`, `limit` ← `Limit`
 - **Returns**: `CursorResponseRecordTypeDto`
+- **Result**: `Task<ApiResult<CursorResponseRecordTypeDto, GetRecordTypesByWorkspaceError>> GetRecordTypesByWorkspaceAsResult(GetRecordTypesByWorkspaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetRecordTypesByWorkspaceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetV2ProblemDetail([NotNullWhen(true)] out V2ProblemDetail? value)` [401, 403, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -115,6 +122,7 @@ Accessor: `client.RecordTypes` · Source: `src/Workfront/Api/RecordTypes.cs` · 
   - required: `Id`
 - **Query params (wire ← C#)**: `scopeWorkspaceId` ← `ScopeWorkspaceId`
 - **Returns**: `RecordTypeDto2`
+- **Result**: `Task<ApiResult<RecordTypeDto2, GetV2RecordTypesByIdError>> GetV2RecordTypesByIdAsResult(GetV2RecordTypesByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV2RecordTypesByIdError>` — **Case A (typed)**
 - **Error accessors**: `TryGetV2ProblemDetail([NotNullWhen(true)] out V2ProblemDetail? value)` [401, 403, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -131,6 +139,7 @@ Accessor: `client.RecordTypes` · Source: `src/Workfront/Api/RecordTypes.cs` · 
   - required: `Id`, `Body`
 - **Query params (wire ← C#)**: `scopeWorkspaceId` ← `ScopeWorkspaceId`
 - **Returns**: `RecordTypeDto2`
+- **Result**: `Task<ApiResult<RecordTypeDto2, PatchRecordTypeError>> PatchRecordTypeAsResult(PatchRecordTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PatchRecordTypeError>` — **Case A (typed)**
 - **Error accessors**: `TryGetV2ProblemDetail([NotNullWhen(true)] out V2ProblemDetail? value)` [400, 401, 403, 404, 409, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -147,6 +156,7 @@ Accessor: `client.RecordTypes` · Source: `src/Workfront/Api/RecordTypes.cs` · 
   - required: `Id`, `Body`
 - **Query params (wire ← C#)**: `scopeWorkspaceId` ← `ScopeWorkspaceId`
 - **Returns**: `RecordTypeDto2`
+- **Result**: `Task<ApiResult<RecordTypeDto2, UpdateRecordTypeError>> UpdateRecordTypeAsResult(UpdateRecordTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateRecordTypeError>` — **Case A (typed)**
 - **Error accessors**: `TryGetV2ProblemDetail([NotNullWhen(true)] out V2ProblemDetail? value)` [400, 401, 403, 404, 409, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

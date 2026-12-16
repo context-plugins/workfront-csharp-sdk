@@ -12,6 +12,7 @@ Accessor: `client.Records` · Source: `src/Workfront/Api/Records.cs` · 22 opera
   - required: `RecordTypeId`, `Body`
 - **Query params (wire ← C#)**: `aliased` ← `Aliased`
 - **Returns**: `RecordBulkResponseDto`
+- **Result**: `Task<ApiResult<RecordBulkResponseDto, BulkCreateRecordsError>> BulkCreateRecordsAsResult(BulkCreateRecordsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BulkCreateRecordsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetV2ProblemDetail([NotNullWhen(true)] out V2ProblemDetail? value)` [400, 401, 403, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -28,6 +29,7 @@ Accessor: `client.Records` · Source: `src/Workfront/Api/Records.cs` · 22 opera
 - **Signature**: `BulkDeleteRecords(BulkDeleteRecordsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `RecordTypeId`, `Body`
 - **Returns**: `RecordBulkResponseDto`
+- **Result**: `Task<ApiResult<RecordBulkResponseDto, BulkDeleteRecordsError>> BulkDeleteRecordsAsResult(BulkDeleteRecordsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BulkDeleteRecordsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetV2ProblemDetail([NotNullWhen(true)] out V2ProblemDetail? value)` [400, 401, 403, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -45,6 +47,7 @@ Accessor: `client.Records` · Source: `src/Workfront/Api/Records.cs` · 22 opera
   - required: `RecordTypeId`, `Body`
 - **Query params (wire ← C#)**: `aliased` ← `Aliased`
 - **Returns**: `RecordBulkResponseDto`
+- **Result**: `Task<ApiResult<RecordBulkResponseDto, BulkPatchRecordsError>> BulkPatchRecordsAsResult(BulkPatchRecordsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BulkPatchRecordsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetV2ProblemDetail([NotNullWhen(true)] out V2ProblemDetail? value)` [400, 401, 403, 404, 409, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -62,6 +65,7 @@ Accessor: `client.Records` · Source: `src/Workfront/Api/Records.cs` · 22 opera
   - required: `RecordTypeId`, `Body`
 - **Query params (wire ← C#)**: `aliased` ← `Aliased`
 - **Returns**: `RecordBulkResponseDto`
+- **Result**: `Task<ApiResult<RecordBulkResponseDto, BulkUpdateRecordsError>> BulkUpdateRecordsAsResult(BulkUpdateRecordsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BulkUpdateRecordsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetV2ProblemDetail([NotNullWhen(true)] out V2ProblemDetail? value)` [400, 401, 403, 404, 409, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -78,6 +82,7 @@ Accessor: `client.Records` · Source: `src/Workfront/Api/Records.cs` · 22 opera
 - **Signature**: `CreateRecord(CreateRecordRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `RecordDto`
+- **Result**: `Task<ApiResult<RecordDto, RawError>> CreateRecordAsResult(CreateRecordRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -90,6 +95,7 @@ Accessor: `client.Records` · Source: `src/Workfront/Api/Records.cs` · 22 opera
 - **Signature**: `DeleteRecord(DeleteRecordRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RawError>> DeleteRecordAsResult(DeleteRecordRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -101,6 +107,7 @@ Accessor: `client.Records` · Source: `src/Workfront/Api/Records.cs` · 22 opera
 - **Signature**: `DeleteThumbnail(DeleteThumbnailRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteThumbnailError>> DeleteThumbnailAsResult(DeleteThumbnailRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteThumbnailError>` — **Case A (typed)**
 - **Error accessors**: `TryGetV2ProblemDetail([NotNullWhen(true)] out V2ProblemDetail? value)` [401, 403, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -115,6 +122,7 @@ Accessor: `client.Records` · Source: `src/Workfront/Api/Records.cs` · 22 opera
 - **Signature**: `DeleteV2RecordsById(DeleteV2RecordsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteV2RecordsByIdError>> DeleteV2RecordsByIdAsResult(DeleteV2RecordsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteV2RecordsByIdError>` — **Case A (typed)**
 - **Error accessors**: `TryGetV2ProblemDetail([NotNullWhen(true)] out V2ProblemDetail? value)` [401, 403, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -130,6 +138,7 @@ Accessor: `client.Records` · Source: `src/Workfront/Api/Records.cs` · 22 opera
   - required: `Id`
 - **Query params (wire ← C#)**: `cursor` ← `Cursor`, `limit` ← `Limit`
 - **Returns**: `CursorResponseHistoryEntryDto`
+- **Result**: `Task<ApiResult<CursorResponseHistoryEntryDto, GetHistoryError>> GetHistoryAsResult(GetHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHistoryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetV2ProblemDetail([NotNullWhen(true)] out V2ProblemDetail? value)` [400, 401, 403, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -146,6 +155,7 @@ Accessor: `client.Records` · Source: `src/Workfront/Api/Records.cs` · 22 opera
   - required: `Id`
 - **Query params (wire ← C#)**: `aliased` ← `Aliased`, `attributes` ← `Attributes`
 - **Returns**: `RecordDto`
+- **Result**: `Task<ApiResult<RecordDto, RawError>> GetRecordAsResult(GetRecordRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -159,6 +169,7 @@ Accessor: `client.Records` · Source: `src/Workfront/Api/Records.cs` · 22 opera
   - required: `RecordTypeId`
 - **Query params (wire ← C#)**: `page` ← `Page`, `size` ← `Size`, `sort` ← `Sort`
 - **Returns**: `PageRecordDto`
+- **Result**: `Task<ApiResult<PageRecordDto, GetRecordsByRecordTypeError>> GetRecordsByRecordTypeAsResult(GetRecordsByRecordTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetRecordsByRecordTypeError>` — **Case A (typed)**
 - **Error accessors**: `TryGetV2ProblemDetail([NotNullWhen(true)] out V2ProblemDetail? value)` [401, 403, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -175,6 +186,7 @@ Accessor: `client.Records` · Source: `src/Workfront/Api/Records.cs` · 22 opera
   - required: `RecordTypeId`
 - **Query params (wire ← C#)**: `recordTypeAlias` ← `RecordTypeAlias`, `aliased` ← `Aliased`, `filter` ← `Filter`, `groupingFieldIds` ← `GroupingFieldIds`, `scopeWorkspaceIds` ← `ScopeWorkspaceIds`, `globalRecordTypeWorkspaceFieldId` ← `GlobalRecordTypeWorkspaceFieldId`, `fieldIds` ← `FieldIds`, `fieldAliases` ← `FieldAliases`, `page` ← `Page`, `size` ← `Size`, `sort` ← `Sort`
 - **Returns**: `RecordSearchPageDto`
+- **Result**: `Task<ApiResult<RecordSearchPageDto, GetV2RecordTypesByRecordTypeIdRecordsSearchError>> GetV2RecordTypesByRecordTypeIdRecordsSearchAsResult(GetV2RecordTypesByRecordTypeIdRecordsSearchRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV2RecordTypesByRecordTypeIdRecordsSearchError>` — **Case A (typed)**
 - **Error accessors**: `TryGetV2ProblemDetail([NotNullWhen(true)] out V2ProblemDetail? value)` [400, 401, 403, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -190,6 +202,7 @@ Accessor: `client.Records` · Source: `src/Workfront/Api/Records.cs` · 22 opera
 - **Signature**: `GetV2RecordsById(GetV2RecordsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `RecordDto2`
+- **Result**: `Task<ApiResult<RecordDto2, GetV2RecordsByIdError>> GetV2RecordsByIdAsResult(GetV2RecordsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV2RecordsByIdError>` — **Case A (typed)**
 - **Error accessors**: `TryGetV2ProblemDetail([NotNullWhen(true)] out V2ProblemDetail? value)` [401, 403, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -205,6 +218,7 @@ Accessor: `client.Records` · Source: `src/Workfront/Api/Records.cs` · 22 opera
 - **Signature**: `MoveRecords(MoveRecordsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `RecordTypeId`, `Body`
 - **Returns**: `RecordBulkResponseDto`
+- **Result**: `Task<ApiResult<RecordBulkResponseDto, MoveRecordsError>> MoveRecordsAsResult(MoveRecordsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MoveRecordsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetV2ProblemDetail([NotNullWhen(true)] out V2ProblemDetail? value)` [400, 401, 403, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -221,6 +235,7 @@ Accessor: `client.Records` · Source: `src/Workfront/Api/Records.cs` · 22 opera
 - **Signature**: `PatchRecord(PatchRecordRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `Body`
 - **Returns**: `RecordDto2`
+- **Result**: `Task<ApiResult<RecordDto2, PatchRecordError>> PatchRecordAsResult(PatchRecordRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PatchRecordError>` — **Case A (typed)**
 - **Error accessors**: `TryGetV2ProblemDetail([NotNullWhen(true)] out V2ProblemDetail? value)` [400, 401, 403, 404, 409, 422, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -237,6 +252,7 @@ Accessor: `client.Records` · Source: `src/Workfront/Api/Records.cs` · 22 opera
 - **Signature**: `PostV2RecordTypesByRecordTypeIdRecords(PostV2RecordTypesByRecordTypeIdRecordsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `RecordTypeId`, `Body`
 - **Returns**: `RecordDto2`
+- **Result**: `Task<ApiResult<RecordDto2, PostV2RecordTypesByRecordTypeIdRecordsError>> PostV2RecordTypesByRecordTypeIdRecordsAsResult(PostV2RecordTypesByRecordTypeIdRecordsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV2RecordTypesByRecordTypeIdRecordsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetV2ProblemDetail([NotNullWhen(true)] out V2ProblemDetail? value)` [400, 401, 403, 404, 422, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -254,6 +270,7 @@ Accessor: `client.Records` · Source: `src/Workfront/Api/Records.cs` · 22 opera
   - required: `RecordTypeId`, `Body`
 - **Query params (wire ← C#)**: `aliased` ← `Aliased`, `fieldIds` ← `FieldIds`, `fieldAliases` ← `FieldAliases`, `page` ← `Page`, `size` ← `Size`, `sort` ← `Sort`
 - **Returns**: `RecordSearchPageDto`
+- **Result**: `Task<ApiResult<RecordSearchPageDto, PostV2RecordTypesByRecordTypeIdRecordsSearchError>> PostV2RecordTypesByRecordTypeIdRecordsSearchAsResult(PostV2RecordTypesByRecordTypeIdRecordsSearchRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV2RecordTypesByRecordTypeIdRecordsSearchError>` — **Case A (typed)**
 - **Error accessors**: `TryGetV2ProblemDetail([NotNullWhen(true)] out V2ProblemDetail? value)` [400, 401, 403, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -270,6 +287,7 @@ Accessor: `client.Records` · Source: `src/Workfront/Api/Records.cs` · 22 opera
 - **Signature**: `PutV2RecordsById(PutV2RecordsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `Body`
 - **Returns**: `RecordDto2`
+- **Result**: `Task<ApiResult<RecordDto2, PutV2RecordsByIdError>> PutV2RecordsByIdAsResult(PutV2RecordsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutV2RecordsByIdError>` — **Case A (typed)**
 - **Error accessors**: `TryGetV2ProblemDetail([NotNullWhen(true)] out V2ProblemDetail? value)` [400, 401, 403, 404, 409, 422, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -286,6 +304,7 @@ Accessor: `client.Records` · Source: `src/Workfront/Api/Records.cs` · 22 opera
 - **Signature**: `SearchRecordsGet(SearchRecordsGetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `recordTypeId` ← `RecordTypeId`, `recordTypeAlias` ← `RecordTypeAlias`, `aliased` ← `Aliased`, `filters` ← `Filters`, `groupingFieldIds` ← `GroupingFieldIds`, `offset` ← `Offset`, `limit` ← `Limit`, `rowOrderViewId` ← `RowOrderViewId`, `attributes` ← `Attributes`
 - **Returns**: `GroupedRecordsDto`
+- **Result**: `Task<ApiResult<GroupedRecordsDto, RawError>> SearchRecordsGetAsResult(SearchRecordsGetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -299,6 +318,7 @@ Accessor: `client.Records` · Source: `src/Workfront/Api/Records.cs` · 22 opera
   - required: `Body`
 - **Query params (wire ← C#)**: `recordTypeAlias` ← `RecordTypeAlias`, `aliased` ← `Aliased`, `attributes` ← `Attributes`
 - **Returns**: `GroupedRecordsDto`
+- **Result**: `Task<ApiResult<GroupedRecordsDto, RawError>> SearchRecordsPostAsResult(SearchRecordsPostRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -312,6 +332,7 @@ Accessor: `client.Records` · Source: `src/Workfront/Api/Records.cs` · 22 opera
 - **Signature**: `UpdateRecord(UpdateRecordRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `Body`
 - **Returns**: `RecordDto`
+- **Result**: `Task<ApiResult<RecordDto, RawError>> UpdateRecordAsResult(UpdateRecordRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -324,6 +345,7 @@ Accessor: `client.Records` · Source: `src/Workfront/Api/Records.cs` · 22 opera
 - **Signature**: `UploadThumbnail(UploadThumbnailRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `File`
 - **Returns**: `RecordDto2`
+- **Result**: `Task<ApiResult<RecordDto2, UploadThumbnailError>> UploadThumbnailAsResult(UploadThumbnailRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UploadThumbnailError>` — **Case A (typed)**
 - **Error accessors**: `TryGetV2ProblemDetail([NotNullWhen(true)] out V2ProblemDetail? value)` [400, 401, 403, 404, 413, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
